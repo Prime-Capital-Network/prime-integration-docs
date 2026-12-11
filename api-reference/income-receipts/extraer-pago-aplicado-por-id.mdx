@@ -1,0 +1,150 @@
+---
+title: "Obtener Pago Aplicado por ID"
+sidebarTitle: "Obtener pago aplicado"
+description: "Permite extraer un documento cobrado con un recibo de ingreso mediante REST API"
+api: "GET /income-receipts/{id}/payments/{paymentId}"
+---
+
+Obtén un documento cobrado con un recibo de ingreso.
+
+<Note>
+  Este endpoint requiere el scope **`IncomeReceipts.Read`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único del recibo de ingreso.
+</ParamField>
+
+<ParamField path="paymentId" type="integer" required>
+  Identificador único del pago aplicado.
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request GET \
+  --url "https://api.primenetcloud.com/v1/income-receipts/4510/payments/7321" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/income-receipts/4510/payments/7321", {
+  method: "GET",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+  },
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.primenetcloud.com/v1/income-receipts/4510/payments/7321",
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+{
+  "id": 7321,
+  "receivable": {
+    "id": 8732,
+    "journalNumber": 3304,
+    "receivableType": "SaleInvoice",
+    "reference": "OC-2026-1187"
+  },
+  "amount": 86500.00,
+  "exchangeRate": 1,
+  "insertedBy": "Integración de cobros",
+  "insertedDate": "2026-12-10T15:42:00.000Z",
+  "updatedBy": null,
+  "updatedDate": null
+}
+```
+
+### Response fields
+
+<ResponseField name="id" type="integer">
+  Identificador único del pago aplicado.
+</ResponseField>
+
+<ResponseField name="receivable" type="object">
+  Documento al que se aplicó el recibo.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador del documento. Para `JournalEntry`, es el identificador de la línea de la entrada de diario.
+    </ResponseField>
+
+    <ResponseField name="journalNumber" type="integer">
+      Número de comprobante contable del documento.
+    </ResponseField>
+
+    <ResponseField name="receivableType" type="string">
+      Tipo del documento. Valores posibles: `SaleInvoice`, `Reimbursement`, `CreditNote`, `DebitNote`, `IncomeReceipt`, `JournalEntry`, `OpeningSaleInvoice`, `OpeningReimbursement`, `OpeningCreditNote` y `OpeningIncomeReceipt`.
+    </ResponseField>
+
+    <ResponseField name="reference" type="string">
+      Referencia del documento. `null` para entradas de diario.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="amount" type="decimal">
+  Monto aplicado, en la moneda del recibo.
+</ResponseField>
+
+<ResponseField name="exchangeRate" type="decimal">
+  Tasa de cambio entre la moneda del documento y la del recibo.
+</ResponseField>
+
+<ResponseField name="insertedBy" type="string">
+  Nombre del usuario o de la integración que aplicó el documento.
+</ResponseField>
+
+<ResponseField name="insertedDate" type="datetime">
+  Fecha y hora de creación, en formato ISO 8601.
+</ResponseField>
+
+<ResponseField name="updatedBy" type="string">
+  Nombre del usuario o de la integración que lo actualizó por última vez.
+</ResponseField>
+
+<ResponseField name="updatedDate" type="datetime">
+  Fecha y hora de la última actualización, en formato ISO 8601.
+</ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ningún recibo de ingreso con el `id` especificado, o el `paymentId` no pertenece a él.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `IncomeReceipts.Read` requerido.
+</ResponseField>

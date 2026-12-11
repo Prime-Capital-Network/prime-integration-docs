@@ -1,0 +1,85 @@
+---
+title: "Eliminar Ajuste"
+sidebarTitle: "Eliminar ajuste"
+description: "Permite eliminar un ajuste de un recibo de ingreso mediante REST API"
+api: "DELETE /income-receipts/{id}/adjustments/{adjustmentId}"
+---
+
+Elimina un ajuste de un recibo de ingreso, junto con la cuenta del asiento que generó.
+
+<Note>
+  Este endpoint requiere el scope **`IncomeReceipts.Write`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único del recibo de ingreso.
+</ParamField>
+
+<ParamField path="adjustmentId" type="integer" required>
+  Identificador único del ajuste a eliminar.
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request DELETE \
+  --url "https://api.primenetcloud.com/v1/income-receipts/4510/adjustments/412" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/income-receipts/4510/adjustments/412", {
+  method: "DELETE",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+  },
+});
+
+console.log(response.status);
+```
+
+```python Python
+import requests
+
+response = requests.delete(
+    "https://api.primenetcloud.com/v1/income-receipts/4510/adjustments/412",
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.status_code)
+```
+
+</CodeGroup>
+
+### Response
+
+Si la eliminación es exitosa, el endpoint retorna `204 No Content` sin body.
+
+### Errores
+
+<ResponseField name="400 Bad Request">
+  La solicitud será rechazada si el recibo está posteado (campo `status` como `Posted`), conciliado o depositado.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `IncomeReceipts.Write` requerido.
+</ResponseField>
+
+<ResponseField name="404 Not Found">
+  No existe ningún recibo de ingreso con el `id` especificado, o el `adjustmentId` no pertenece a él.
+</ResponseField>

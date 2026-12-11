@@ -1,0 +1,111 @@
+---
+title: "Listar Pagos Aplicados"
+sidebarTitle: "Listar pagos aplicados"
+description: "Permite listar los documentos cobrados con un recibo de ingreso mediante REST API"
+api: "GET /income-receipts/{id}/payments"
+---
+
+Obtén los documentos cobrados con un recibo de ingreso.
+
+<Note>
+  Este endpoint requiere el scope **`IncomeReceipts.Read`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único del recibo de ingreso.
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request GET \
+  --url "https://api.primenetcloud.com/v1/income-receipts/4510/payments" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/income-receipts/4510/payments", {
+  method: "GET",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+  },
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.primenetcloud.com/v1/income-receipts/4510/payments",
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+[
+  {
+    "id": 7321,
+    "receivable": {
+      "id": 8732,
+      "type": {
+        "id": "SaleInvoice",
+        "name": "Factura"
+      },
+      "transactionNumber": 5120,
+      "journalNumber": 3304,
+      "date": "2026-11-28",
+      "dueDate": "2026-12-28T00:00:00",
+      "ncf": "E310000004521",
+      "currency": {
+        "id": "DOP"
+      },
+      "totalAmount": 86500.00,
+      "totalToPay": 0.00,
+      "isProforma": false,
+      "reference": "OC-2026-1187"
+    },
+    "amount": 86500.00,
+    "exchangeRate": 1
+  }
+]
+```
+
+### Response fields
+
+import Payments from './snippets/list-payments.mdx'
+
+<Payments />
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ningún recibo de ingreso con el `id` especificado.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `IncomeReceipts.Read` requerido.
+</ResponseField>

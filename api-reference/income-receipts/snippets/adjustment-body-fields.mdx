@@ -1,0 +1,11 @@
+<ParamField body="adjustmentAccountId" type="integer" required>
+  Identificador de la cuenta de ajuste (ver [Listar cuentas de ajuste](/api-reference/adjustment-accounts/listar-cuentas-ajuste)).
+
+  - Debe ser una cuenta de ajuste habilitada para usarse en ingresos.
+</ParamField>
+
+<ParamField body="amount" type="decimal" required>
+  Monto del ajuste, en la moneda del recibo. Debe ser mayor que cero.
+
+  - Un ajuste de tipo débito aumenta lo que se acredita a la cuenta por cobrar del cliente y uno de tipo crédito lo reduce.
+</ParamField>

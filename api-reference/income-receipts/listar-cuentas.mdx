@@ -1,0 +1,117 @@
+---
+title: "Listar Cuentas"
+sidebarTitle: "Listar cuentas"
+description: "Permite listar las cuentas del asiento de un recibo de ingreso mediante REST API"
+api: "GET /income-receipts/{id}/accounts"
+---
+
+Obtén las cuentas del asiento contable de un recibo de ingreso, tanto las que PrimeERP genera automáticamente como las manuales.
+
+<Note>
+  Este endpoint requiere el scope **`IncomeReceipts.Read`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único del recibo de ingreso.
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request GET \
+  --url "https://api.primenetcloud.com/v1/income-receipts/4510/accounts" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/income-receipts/4510/accounts", {
+  method: "GET",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+  },
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.primenetcloud.com/v1/income-receipts/4510/accounts",
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+[
+  {
+    "id": 15230,
+    "chartOfAccount": {
+      "id": 102,
+      "code": "1-1-01-004",
+      "name": "Fondos por depositar",
+      "useDepartment": {
+        "id": "Disabled",
+        "name": "Deshabilitado"
+      },
+      "useCostCenter": {
+        "id": "Disabled",
+        "name": "Deshabilitado"
+      },
+      "useProject": {
+        "id": "Disabled",
+        "name": "Deshabilitado"
+      }
+    },
+    "description": "Recibo de ingreso TRF-88214503",
+    "department": null,
+    "costCenter": null,
+    "project": null,
+    "transactionType": {
+      "id": "FundsToDeposit",
+      "name": "Fondos por depositar"
+    },
+    "debit": 86500.00,
+    "credit": 0.00
+  }
+]
+```
+
+### Response fields
+
+import Accounts from './snippets/list-accounts.mdx'
+
+<Accounts />
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ningún recibo de ingreso con el `id` especificado.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `IncomeReceipts.Read` requerido.
+</ResponseField>

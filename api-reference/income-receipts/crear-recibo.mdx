@@ -1,0 +1,260 @@
+---
+title: "Crear"
+sidebarTitle: "Crear"
+description: "Permite crear un recibo de ingreso mediante REST API"
+api: "POST /income-receipts"
+---
+
+Crea un recibo de ingreso en estatus `New`. En el mismo request se pueden aplicar los documentos que se cobran, registrar los ajustes y, si el cobro es a cuentas contables, las cuentas manuales.
+
+<Note>
+  Este endpoint requiere el scope **`IncomeReceipts.Write`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Body parameters
+
+<ParamField body="date" type="date" required>
+  Fecha del recibo en formato `YYYY-MM-DD`.
+
+  - No puede ser posterior a mañana.
+  - Debe pertenecer a un período fiscal activo.
+</ParamField>
+
+<ParamField body="beneficiaryType" type="string" required>
+  Origen del cobro. Valores aceptados:
+
+  - `Customer`: cobro a un cliente. Requiere `customerId`; PrimeERP genera la cuenta por cobrar del cliente.
+  - `ChartOfAccount`: cobro directo a cuentas contables. La contrapartida se registra con cuentas manuales, en `accounts` o con [Crear cuenta](/api-reference/income-receipts/crear-cuenta); el recibo solo puede postearse cuando el asiento está balanceado.
+</ParamField>
+
+<ParamField body="customerId" type="integer">
+  Identificador del cliente (ver [Listar asociados](/api-reference/associates/listar-asociados)). Requerido si `beneficiaryType` es `Customer`; debe ser `null` si es `ChartOfAccount`.
+
+  - Debe ser un asociado con el campo `isCustomer` como `true` y con grupo de cuentas de cliente asignado.
+</ParamField>
+
+<ParamField body="bankAccountId" type="integer">
+  Identificador de la cuenta bancaria donde se recibe el cobro (ver [Listar cuentas bancarias](/api-reference/bank-accounts/listar-cuentas-bancarias)).
+</ParamField>
+
+<ParamField body="paymentMethodId" type="integer" required>
+  Identificador del método de pago (ver [Listar métodos de pago](/api-reference/payment-methods/listar-metodos-pago)).
+</ParamField>
+
+<ParamField body="reference" type="string">
+  Referencia del cobro (por ejemplo, el número de transferencia o de cheque). Máximo 250 caracteres.
+</ParamField>
+
+<ParamField body="currencyId" type="string" required>
+  Identificador de la moneda del recibo (ver [Listar monedas](/api-reference/currencies/listar-monedas)). Exactamente 3 caracteres.
+</ParamField>
+
+<ParamField body="amountPaid" type="decimal" required>
+  Monto cobrado, en la moneda del recibo. Debe ser mayor que cero y tener como máximo 2 decimales.
+</ParamField>
+
+<ParamField body="exchangeRate" type="decimal">
+  Tasa de cambio entre la moneda del recibo y la de la empresa. Debe ser mayor que cero, con hasta 8 decimales.
+
+  - Si la moneda del recibo es la de la empresa, se asigna `1` y se ignora el valor enviado.
+  - Si es otra moneda y el campo es `null`, se asigna la tasa vigente en la fecha del recibo.
+</ParamField>
+
+<ParamField body="details" type="string">
+  Detalles adicionales del recibo. Máximo 4000 caracteres.
+</ParamField>
+
+<ParamField body="operationCategory" type="string">
+  Categoría de la operación logística a la que se asocia el recibo. Se envía junto con `operationId`, o ambos en `null`. Valores aceptados:
+
+  - `Shipment` (Embarque)
+  - `CustomManagement` (Aduanas)
+  - `Additional` (Misceláneos)
+  - `InlandFreight` (Transporte Terrestre)
+</ParamField>
+
+<ParamField body="operationId" type="integer">
+  Identificador de la operación logística, según el campo `operationCategory`.
+</ParamField>
+
+import PaymentFields from './snippets/payment-body-fields.mdx'
+import AdjustmentFields from './snippets/adjustment-body-fields.mdx'
+import AccountFields from './snippets/account-body-fields.mdx'
+
+<ParamField body="payments" type="array">
+  Documentos que se cobran. Solo aplica cuando `beneficiaryType` es `Customer`.
+
+  <Expandable title="pago aplicado">
+    <PaymentFields />
+  </Expandable>
+</ParamField>
+
+<ParamField body="adjustments" type="array">
+  Ajustes del recibo.
+
+  <Expandable title="ajuste">
+    <AdjustmentFields />
+  </Expandable>
+</ParamField>
+
+<ParamField body="accounts" type="array">
+  Cuentas manuales del asiento. Solo se aceptan cuando `beneficiaryType` es `ChartOfAccount`; en los demás casos se ignoran.
+
+  <Expandable title="cuenta">
+    <AccountFields />
+  </Expandable>
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request POST \
+  --url "https://api.primenetcloud.com/v1/income-receipts" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "date": "2026-12-10",
+    "beneficiaryType": "Customer",
+    "customerId": 215,
+    "bankAccountId": 3,
+    "paymentMethodId": 2,
+    "reference": "TRF-88214503",
+    "currencyId": "DOP",
+    "amountPaid": 86500.00,
+    "payments": [
+      {
+        "receivableType": "SaleInvoice",
+        "receivableId": 8732,
+        "amount": 86500.00
+      }
+    ]
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/income-receipts", {
+  method: "POST",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    date: "2026-12-10",
+    beneficiaryType: "Customer",
+    customerId: 215,
+    bankAccountId: 3,
+    paymentMethodId: 2,
+    reference: "TRF-88214503",
+    currencyId: "DOP",
+    amountPaid: 86500.00,
+    payments: [
+      {
+        receivableType: "SaleInvoice",
+        receivableId: 8732,
+        amount: 86500.00,
+      },
+    ],
+  }),
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    "https://api.primenetcloud.com/v1/income-receipts",
+    json={
+        "date": "2026-12-10",
+        "beneficiaryType": "Customer",
+        "customerId": 215,
+        "bankAccountId": 3,
+        "paymentMethodId": 2,
+        "reference": "TRF-88214503",
+        "currencyId": "DOP",
+        "amountPaid": 86500.00,
+        "payments": [
+            {
+                "receivableType": "SaleInvoice",
+                "receivableId": 8732,
+                "amount": 86500.00,
+            },
+        ],
+    },
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+{
+  "id": 4510
+}
+```
+
+### Response fields
+
+<ResponseField name="id" type="integer">
+  Identificador único del recibo creado.
+</ResponseField>
+
+### Errores
+
+<ResponseField name="400 Bad Request">
+  La solicitud no cumple alguna de las reglas de los campos. Por ejemplo: la fecha no pertenece a un período fiscal activo, el cliente no tiene grupo de cuentas de cliente, un documento es de otro cliente o se aplica más de una vez, o lo aplicado excede el total por cobrar del documento o el monto del recibo.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `IncomeReceipts.Write` requerido.
+</ResponseField>
+
+<RequestExample>
+
+```json
+{
+  "date": "2026-12-10",
+  "beneficiaryType": "Customer",
+  "customerId": 215,
+  "bankAccountId": 3,
+  "paymentMethodId": 2,
+  "reference": "TRF-88214503",
+  "currencyId": "DOP",
+  "amountPaid": 86500.00,
+  "exchangeRate": null,
+  "details": null,
+  "operationCategory": null,
+  "operationId": null,
+  "payments": [
+    {
+      "receivableType": "SaleInvoice",
+      "receivableId": 8732,
+      "amount": 86500.00,
+      "exchangeRate": null
+    }
+  ],
+  "adjustments": [],
+  "accounts": []
+}
+```
+
+</RequestExample>

@@ -1,0 +1,75 @@
+<ResponseField name="id" type="integer">
+  Identificador único del pago aplicado.
+</ResponseField>
+
+<ResponseField name="receivable" type="object">
+  Documento al que se aplicó el recibo.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador del documento.
+    </ResponseField>
+
+    <ResponseField name="type" type="object">
+      Tipo del documento.
+
+      <Expandable title="propiedades">
+        <ResponseField name="id" type="string">
+          Valores posibles: `SaleInvoice`, `Reimbursement`, `CreditNote`, `DebitNote`, `IncomeReceipt`, `JournalEntry`, `OpeningSaleInvoice`, `OpeningReimbursement`, `OpeningCreditNote` y `OpeningIncomeReceipt`.
+        </ResponseField>
+
+        <ResponseField name="name" type="string">
+          Nombre traducido del tipo.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="transactionNumber" type="integer">
+      Número de transacción del documento. `null` para entradas de diario.
+    </ResponseField>
+
+    <ResponseField name="journalNumber" type="integer">
+      Número de comprobante contable del documento.
+    </ResponseField>
+
+    <ResponseField name="date" type="date">
+      Fecha del documento.
+    </ResponseField>
+
+    <ResponseField name="dueDate" type="datetime">
+      Fecha de vencimiento del documento. `null` para entradas de diario.
+    </ResponseField>
+
+    <ResponseField name="ncf" type="string">
+      NCF del documento. `null` para reembolsos, recibos de ingreso y entradas de diario.
+    </ResponseField>
+
+    <ResponseField name="currency" type="object">
+      Moneda del documento. Contiene `id`.
+    </ResponseField>
+
+    <ResponseField name="totalAmount" type="decimal">
+      Monto total del documento. `null` para entradas de diario.
+    </ResponseField>
+
+    <ResponseField name="totalToPay" type="decimal">
+      Total por cobrar del documento.
+    </ResponseField>
+
+    <ResponseField name="isProforma" type="boolean">
+      Indica si el documento es una proforma. `null` para notas, recibos de ingreso y entradas de diario.
+    </ResponseField>
+
+    <ResponseField name="reference" type="string">
+      Referencia del documento. `null` para entradas de diario.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="amount" type="decimal">
+  Monto aplicado, en la moneda del recibo.
+</ResponseField>
+
+<ResponseField name="exchangeRate" type="decimal">
+  Tasa de cambio entre la moneda del documento y la del recibo.
+</ResponseField>

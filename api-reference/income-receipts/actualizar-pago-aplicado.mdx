@@ -1,0 +1,122 @@
+---
+title: "Actualizar Pago Aplicado"
+sidebarTitle: "Actualizar pago aplicado"
+description: "Permite actualizar un documento cobrado con un recibo de ingreso mediante REST API"
+api: "PUT /income-receipts/{id}/payments/{paymentId}"
+---
+
+Actualiza el monto y la tasa de cambio de un documento cobrado con un recibo de ingreso. El documento no se puede cambiar: para aplicar otro, elimina este pago aplicado y crea uno nuevo.
+
+<Note>
+  Este endpoint requiere el scope **`IncomeReceipts.Write`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único del recibo de ingreso.
+</ParamField>
+
+<ParamField path="paymentId" type="integer" required>
+  Identificador único del pago aplicado a actualizar.
+</ParamField>
+
+### Body parameters
+
+<ParamField body="amount" type="decimal" required>
+  Monto aplicado al documento, en la moneda del recibo. No puede ser cero.
+
+  - El aumento no puede exceder el total por cobrar del documento ni el saldo pendiente por aplicar del recibo.
+</ParamField>
+
+<ParamField body="exchangeRate" type="decimal">
+  Tasa de cambio entre la moneda del documento y la del recibo. Debe ser mayor que cero.
+
+  - Si ambas monedas son iguales, se asigna `1` y se ignora el valor enviado.
+  - Si las monedas son distintas y el campo es `null`, se asigna la tasa vigente en la fecha actual.
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request PUT \
+  --url "https://api.primenetcloud.com/v1/income-receipts/4510/payments/7321" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "amount": 80000.00
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/income-receipts/4510/payments/7321", {
+  method: "PUT",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    amount: 80000.00,
+  }),
+});
+
+console.log(response.status);
+```
+
+```python Python
+import requests
+
+response = requests.put(
+    "https://api.primenetcloud.com/v1/income-receipts/4510/payments/7321",
+    json={
+        "amount": 80000.00,
+    },
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.status_code)
+```
+
+</CodeGroup>
+
+### Response
+
+Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
+
+### Errores
+
+<ResponseField name="400 Bad Request">
+  La solicitud será rechazada si el recibo está posteado (campo `status` como `Posted`), conciliado o depositado, o si el aumento del monto excede el total por cobrar del documento o el saldo pendiente por aplicar del recibo.
+</ResponseField>
+
+<ResponseField name="404 Not Found">
+  No existe ningún recibo de ingreso con el `id` especificado, o el `paymentId` no pertenece a él.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `IncomeReceipts.Write` requerido.
+</ResponseField>
+
+<RequestExample>
+
+```json
+{
+  "amount": 80000.00,
+  "exchangeRate": null
+}
+```
+
+</RequestExample>

@@ -268,6 +268,13 @@
                 ]
               },
               {
+                "group": "Métodos de Pago",
+                "pages": [
+                  "api-reference/payment-methods/listar-metodos-pago",
+                  "api-reference/payment-methods/extraer-metodo-pago-por-id"
+                ]
+              },
+              {
                 "group": "Monedas",
                 "pages": [
                   "api-reference/currencies/listar-monedas"
@@ -362,6 +369,31 @@
                   "api-reference/purchase-receptions/actualizar-detalle",
                   "api-reference/purchase-receptions/actualizar-parcial-detalle",
                   "api-reference/purchase-receptions/eliminar-detalle"
+                ]
+              },
+              {
+                "group": "Recibos de Ingreso",
+                "pages": [
+                  "api-reference/income-receipts/listar-recibos",
+                  "api-reference/income-receipts/extraer-recibo-por-id",
+                  "api-reference/income-receipts/crear-recibo",
+                  "api-reference/income-receipts/actualizar-recibo",
+                  "api-reference/income-receipts/listar-documentos-aplicados",
+                  "api-reference/income-receipts/listar-pagos-aplicados",
+                  "api-reference/income-receipts/extraer-pago-aplicado-por-id",
+                  "api-reference/income-receipts/crear-pago-aplicado",
+                  "api-reference/income-receipts/actualizar-pago-aplicado",
+                  "api-reference/income-receipts/eliminar-pago-aplicado",
+                  "api-reference/income-receipts/listar-ajustes",
+                  "api-reference/income-receipts/extraer-ajuste-por-id",
+                  "api-reference/income-receipts/crear-ajuste",
+                  "api-reference/income-receipts/actualizar-ajuste",
+                  "api-reference/income-receipts/eliminar-ajuste",
+                  "api-reference/income-receipts/listar-cuentas",
+                  "api-reference/income-receipts/extraer-cuenta-por-id",
+                  "api-reference/income-receipts/crear-cuenta",
+                  "api-reference/income-receipts/actualizar-cuenta",
+                  "api-reference/income-receipts/eliminar-cuenta"
                 ]
               },
               {

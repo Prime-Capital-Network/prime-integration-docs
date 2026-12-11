@@ -1,0 +1,57 @@
+<ResponseField name="id" type="integer">
+  Identificador único del ajuste.
+</ResponseField>
+
+<ResponseField name="adjustmentAccount" type="object">
+  Cuenta de ajuste.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador de la cuenta de ajuste.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la cuenta de ajuste.
+    </ResponseField>
+
+    <ResponseField name="adjustmentType" type="object">
+      Tipo de ajuste.
+
+      <Expandable title="propiedades">
+        <ResponseField name="id" type="string">
+          Valores posibles: `Debit` y `Credit`.
+        </ResponseField>
+
+        <ResponseField name="name" type="string">
+          Nombre traducido del tipo.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="chartOfAccount" type="object">
+      Cuenta contable de la cuenta de ajuste.
+
+      <Expandable title="propiedades">
+        <ResponseField name="id" type="integer">
+          Identificador de la cuenta contable.
+        </ResponseField>
+
+        <ResponseField name="code" type="string">
+          Código de la cuenta contable.
+        </ResponseField>
+
+        <ResponseField name="name" type="string">
+          Nombre de la cuenta contable.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="sumAmount" type="decimal">
+  Suma de todos los ajustes del recibo con signo (débitos positivos, créditos negativos). Es el mismo valor en cada elemento.
+</ResponseField>
+
+<ResponseField name="amount" type="decimal">
+  Monto del ajuste, en la moneda del recibo.
+</ResponseField>

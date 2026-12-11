@@ -1,0 +1,38 @@
+<ParamField body="receivableType" type="string" required>
+  Tipo del documento al que se aplica el recibo. Valores aceptados:
+
+  - `SaleInvoice` (Factura por cobrar)
+  - `Reimbursement` (Reembolso por cobrar)
+  - `CreditNote` (Nota de crédito)
+  - `DebitNote` (Nota de débito)
+  - `IncomeReceipt` (Recibo de ingreso con monto pendiente por aplicar)
+  - `JournalEntry` (Línea de cuentas por cobrar de una entrada de diario)
+  - `OpeningSaleInvoice` (Factura de saldo inicial)
+  - `OpeningReimbursement` (Reembolso de saldo inicial)
+  - `OpeningCreditNote` (Nota de crédito de saldo inicial)
+  - `OpeningIncomeReceipt` (Recibo de ingreso de saldo inicial)
+</ParamField>
+
+<ParamField body="receivableId" type="integer" required>
+  Identificador del documento al que se aplica el recibo. Para `JournalEntry`, es el identificador de la línea de la entrada de diario.
+
+  - El cliente del documento debe ser el mismo del recibo.
+  - Un mismo documento no puede aplicarse más de una vez en el mismo recibo.
+  - Un recibo no puede aplicarse a sí mismo.
+</ParamField>
+
+<ParamField body="amount" type="decimal" required>
+  Monto aplicado al documento, en la moneda del recibo.
+
+  - Para `CreditNote`, `IncomeReceipt`, `JournalEntry`, `OpeningCreditNote` y `OpeningIncomeReceipt` puede ser positivo o negativo, pero no cero.
+  - Para el resto de tipos debe ser mayor que cero.
+  - No puede exceder el total por cobrar del documento.
+  - La suma de lo aplicado no puede exceder el monto del recibo más sus ajustes débito, menos sus ajustes crédito.
+</ParamField>
+
+<ParamField body="exchangeRate" type="decimal">
+  Tasa de cambio entre la moneda del documento y la del recibo. Debe ser mayor que cero.
+
+  - Si ambas monedas son iguales, se asigna `1` y se ignora el valor enviado.
+  - Si las monedas son distintas y el campo es `null`, se asigna la tasa vigente en la fecha actual.
+</ParamField>
