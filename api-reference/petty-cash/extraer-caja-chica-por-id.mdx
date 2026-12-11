@@ -1,0 +1,205 @@
+---
+title: "Obtener Caja Chica Por ID"
+sidebarTitle: "Obtener por ID"
+description: "Permite extraer una caja chica en específico mediante REST API"
+api: "GET /petty-cash/{id}"
+---
+
+Obtén una caja chica por ID en la empresa.
+
+<Note>
+  Este endpoint requiere el scope **`PettyCash.Read`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único de la caja chica.
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request GET \
+  --url "https://api.primenetcloud.com/v1/petty-cash/2" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  "https://api.primenetcloud.com/v1/petty-cash/2",
+  {
+    method: "GET",
+    headers: {
+      "X-Api-Key": "YOUR_API_KEY",
+      "X-Tenant-Id": "TENANT_ID",
+    },
+  }
+);
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.primenetcloud.com/v1/petty-cash/2",
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+{
+  "id": 2,
+  "name": "Caja chica - Oficina Santo Domingo",
+  "account": {
+    "id": 105,
+    "code": "1-1-01-002",
+    "name": "Caja chica oficina principal"
+  },
+  "vendor": {
+    "id": 1532,
+    "name": "María Fernández"
+  },
+  "currency": {
+    "id": "DOP",
+    "name": "Peso Dominicano"
+  },
+  "funds": 25000.00,
+  "openingBalance": 25000.00,
+  "actualBalance": 8730.50,
+  "closedDate": null,
+  "countDate": "2026-11-28T00:00:00",
+  "insertedBy": "string",
+  "insertedDate": "2026-07-01T08:00:00.000Z",
+  "updatedBy": "string",
+  "updatedDate": "2026-07-03T11:00:00.000Z",
+  "isActive": true
+}
+```
+
+### Response fields
+
+<ResponseField name="id" type="integer">
+  Identificador único de la caja chica.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Nombre de la caja chica.
+</ResponseField>
+
+<ResponseField name="account" type="object">
+  Cuenta contable de la caja chica.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador de la cuenta contable.
+    </ResponseField>
+
+    <ResponseField name="code" type="string">
+      Código de la cuenta contable.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la cuenta contable.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="vendor" type="object">
+  Proveedor asignado a la caja chica.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador del proveedor.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre del proveedor.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="currency" type="object">
+  Moneda de la caja chica.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="string">
+      Código de la moneda.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la moneda.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="funds" type="decimal">
+  Fondo asignado a la caja chica.
+</ResponseField>
+
+<ResponseField name="openingBalance" type="decimal">
+  Balance de apertura de la caja chica.
+</ResponseField>
+
+<ResponseField name="actualBalance" type="decimal">
+  Balance disponible actual de la caja chica.
+</ResponseField>
+
+<ResponseField name="closedDate" type="string">
+  Fecha de cierre de la caja chica, en formato ISO 8601. `null` si no está cerrada.
+</ResponseField>
+
+<ResponseField name="countDate" type="string">
+  Fecha del último arqueo, en formato ISO 8601.
+</ResponseField>
+
+<ResponseField name="insertedBy" type="string">
+  Usuario que creó el registro.
+</ResponseField>
+
+<ResponseField name="insertedDate" type="string">
+  Fecha y hora de creación del registro, en formato ISO 8601.
+</ResponseField>
+
+<ResponseField name="updatedBy" type="string">
+  Usuario que realizó la última actualización del registro.
+</ResponseField>
+
+<ResponseField name="updatedDate" type="string">
+  Fecha y hora de la última actualización, en formato ISO 8601.
+</ResponseField>
+
+<ResponseField name="isActive" type="boolean">
+  Indica si la caja chica está activa.
+</ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ninguna caja chica con el `id` especificado en la URL.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PettyCash.Read` requerido.
+</ResponseField>

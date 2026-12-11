@@ -61,8 +61,8 @@
       Tipo de movimiento del house asociado. Solo presente si `category` es `Shipment`.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del tipo de movimiento.
+        <ResponseField name="id" type="string">
+          Identificador del tipo de movimiento. Valores posibles: `Import`, `Export`, `Transshipment`, `Crosstrade`, `Transit`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -75,8 +75,8 @@
       Tipo de transporte del house asociado. Solo presente si `category` es `Shipment`.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del tipo de transporte.
+        <ResponseField name="id" type="string">
+          Identificador del tipo de transporte. Valores posibles: `Air`, `Sea`, `Ground`, `Rail`.
         </ResponseField>
 
         <ResponseField name="name" type="string">

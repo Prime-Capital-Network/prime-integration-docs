@@ -91,8 +91,8 @@ print(response.json())
   },
   "subject": "Reembolso de factura DGV-002145",
   "authorization": {
-    "id": 0,
-    "name": "string"
+    "id": "NotApplicable",
+    "name": "No Aplica"
   },
   "authParticipant": {
     "type": "User",
@@ -100,8 +100,8 @@ print(response.json())
     "name": "string"
   },
   "groupParticipantApproval": {
-    "id": 0,
-    "name": "string"
+    "id": "All",
+    "name": "Todos"
   },
   "shouldSendAuthByEmail": true,
   "processParticipant": {
@@ -168,7 +168,7 @@ print(response.json())
   Tipo de autorización configurado en la plantilla.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del tipo de autorización. Valores posibles: `NotApplicable`, `Basic`, `Range`.
     </ResponseField>
 
@@ -200,7 +200,7 @@ print(response.json())
   Tipo de aprobación requerida cuando `authParticipant` es un grupo de usuarios.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del tipo de aprobación. Valores posibles: `All`, `Any`.
     </ResponseField>
 

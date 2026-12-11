@@ -1,0 +1,79 @@
+<ResponseField name="id" type="integer">
+  Identificador único del pago aplicado.
+</ResponseField>
+
+<ResponseField name="document" type="object">
+  Documento al que se aplicó el pago.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador del documento.
+    </ResponseField>
+
+    <ResponseField name="type" type="object">
+      Tipo del documento.
+
+      <Expandable title="propiedades">
+        <ResponseField name="id" type="string">
+          Valores posibles: `PurchaseInvoice`, `CreditNote`, `DebitNote`, `Reimbursement`, `VendorPayment`, `OpeningPurchaseInvoice`, `OpeningCreditNote`, `OpeningReimbursement` y `OpeningVendorPayment`.
+        </ResponseField>
+
+        <ResponseField name="name" type="string">
+          Nombre traducido del tipo.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="journalNumber" type="integer">
+      Número de comprobante contable del documento.
+    </ResponseField>
+
+    <ResponseField name="transactionNumber" type="integer">
+      Número de transacción del documento.
+    </ResponseField>
+
+    <ResponseField name="date" type="date">
+      Fecha del documento.
+    </ResponseField>
+
+    <ResponseField name="dueDate" type="datetime">
+      Fecha de vencimiento del documento. `null` para pagos a proveedor.
+    </ResponseField>
+
+    <ResponseField name="number" type="string">
+      Número del documento.
+    </ResponseField>
+
+    <ResponseField name="ncf" type="string">
+      NCF del documento. `null` para reembolsos y pagos a proveedor.
+    </ResponseField>
+
+    <ResponseField name="reference" type="string">
+      Referencia del documento. `null` para notas de débito y pagos a proveedor.
+    </ResponseField>
+
+    <ResponseField name="totalToPay" type="decimal">
+      Total por pagar del documento.
+    </ResponseField>
+
+    <ResponseField name="totalAmount" type="decimal">
+      Monto total del documento.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="amount" type="decimal">
+  Monto aplicado, en la moneda del pago.
+</ResponseField>
+
+<ResponseField name="exchangeRate" type="decimal">
+  Tasa de cambio entre la moneda del documento y la del pago.
+</ResponseField>
+
+<ResponseField name="totalRetention" type="decimal">
+  Total de retenciones del documento.
+</ResponseField>
+
+<ResponseField name="paidRetention" type="decimal">
+  Retenciones pagadas con este pago aplicado.
+</ResponseField>

@@ -188,14 +188,14 @@ print(response.json())
       "freeDays": 0,
       "tariff": 0,
       "weightUnit": {
-        "id": 0,
-        "name": "string"
+        "id": "Kilograms",
+        "name": "Kilogramos"
       },
       "kilograms": 0,
       "pounds": 0,
       "volumeUnit": {
-        "id": 0,
-        "name": "string"
+        "id": "CubicMeters",
+        "name": "Metros Cúbicos"
       },
       "cubicMeters": 0,
       "cubicFeet": 0,
@@ -297,8 +297,8 @@ print(response.json())
       Unidad de peso del contenedor.
 
       <Expandable title="weightUnit">
-        <ResponseField name="id" type="integer">
-          Identificador de la unidad de peso.
+        <ResponseField name="id" type="string">
+          Identificador de la unidad de peso. Valores posibles: `Kilograms`, `Tons`, `Pounds`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -319,8 +319,8 @@ print(response.json())
       Unidad de volumen del contenedor.
 
       <Expandable title="volumeUnit">
-        <ResponseField name="id" type="integer">
-          Identificador de la unidad de volumen.
+        <ResponseField name="id" type="string">
+          Identificador de la unidad de volumen. Valores posibles: `CubicMeters`, `CubicFeet`.
         </ResponseField>
 
         <ResponseField name="name" type="string">

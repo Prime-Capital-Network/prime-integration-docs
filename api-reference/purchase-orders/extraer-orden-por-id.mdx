@@ -85,8 +85,8 @@ print(response.json())
     "name": "string"
   },
   "billingPurpose": {
-    "id": 0,
-    "name": "string"
+    "id": "SupplierInvoice",
+    "name": "Factura de Proveedor"
   },
   "identityDocument": {
     "id": 1,
@@ -140,8 +140,8 @@ print(response.json())
   "legalTips": 0,
   "totalToPay": 1770,
   "status": {
-    "id": 0,
-    "name": "string"
+    "id": "New",
+    "name": "Nuevo"
   },
   "insertedBy": "string",
   "insertedDate": "2026-06-20T08:00:00.000Z",
@@ -195,7 +195,7 @@ print(response.json())
   Propósito de facturación de la orden.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del propósito de facturación.
 
       Valores posibles:
@@ -406,7 +406,7 @@ print(response.json())
   Estatus de la orden de compra.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del estatus.
 
       Valores posibles:

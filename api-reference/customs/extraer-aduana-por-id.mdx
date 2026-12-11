@@ -107,15 +107,15 @@ print(response.json())
   "blReceipt": {
     "receivedDate": "2026-07-01T14:30:00Z",
     "status": {
-      "id": 1,
-      "name": "string"
+      "id": "Original",
+      "name": "Original"
     }
   },
   "invoiceReceipt": {
     "receivedDate": "2026-07-02T09:15:00Z",
     "status": {
-      "id": 1,
-      "name": "string"
+      "id": "Original",
+      "name": "Original"
     }
   },
   "inspectedDate": "2026-07-04T10:00:00.000Z",
@@ -133,8 +133,8 @@ print(response.json())
   "cancelledDate": "2026-07-03T11:28:55.000Z",
   "cancelledReason": "string",
   "status": {
-    "id": 0,
-    "name": "string"
+    "id": "InCoordination",
+    "name": "En Coordinación"
   },
   "billingStatus": {
     "id": "AvailableForBilling",
@@ -279,8 +279,8 @@ print(response.json())
       Estatus del documento.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del estatus.
+        <ResponseField name="id" type="string">
+          Identificador del estatus. Valores posibles: `NotReceived`, `Copy`, `Original`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -303,8 +303,8 @@ print(response.json())
       Estatus de la factura.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del estatus.
+        <ResponseField name="id" type="string">
+          Identificador del estatus. Valores posibles: `NotReceived`, `Copy`, `Original`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -373,8 +373,8 @@ print(response.json())
   Estatus general del proceso de aduana.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador del estatus general.
+    <ResponseField name="id" type="string">
+      Identificador del estatus general. Valores posibles: `Cancelled`, `Quoted`, `Unassigned`, `InCoordination`, `AtCustoms`, `AvailableForDelivery`, `Completed`, `Declined`, `Declared`, `ClearanceApproved`, `CustomsCleared`.
     </ResponseField>
 
     <ResponseField name="name" type="string">

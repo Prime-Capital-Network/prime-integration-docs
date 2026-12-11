@@ -190,20 +190,20 @@ print(response.json())
       "plate": "string",
       "actualMileage": 0,
       "mileageUnit": {
-        "id": 0,
-        "name": "string"
+        "id": "Kilometers",
+        "name": "Kilómetros"
       },
       "vehicleOwnership": {
-        "id": 0,
-        "name": "string"
+        "id": "Owned",
+        "name": "Propio"
       },
       "vendor": {
         "id": 0,
         "name": "string"
       },
       "status": {
-        "id": 0,
-        "name": "string"
+        "id": "Active",
+        "name": "Activo"
       }
     }
   ]
@@ -296,8 +296,8 @@ print(response.json())
       Unidad de medida del millaje.
 
       <Expandable title="mileageUnit">
-        <ResponseField name="id" type="integer">
-          Identificador de la unidad de millaje.
+        <ResponseField name="id" type="string">
+          Identificador de la unidad de millaje. Valores posibles: `Kilometers`, `Miles`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -310,8 +310,8 @@ print(response.json())
       Tipo de propiedad del vehículo.
 
       <Expandable title="vehicleOwnership">
-        <ResponseField name="id" type="integer">
-          Identificador del tipo de propiedad.
+        <ResponseField name="id" type="string">
+          Identificador del tipo de propiedad. Valores posibles: `Owned`, `Affiliate`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -338,8 +338,8 @@ print(response.json())
       Estatus del vehículo.
 
       <Expandable title="status">
-        <ResponseField name="id" type="integer">
-          Identificador del estatus.
+        <ResponseField name="id" type="string">
+          Identificador del estatus. Valores posibles: `Active`, `UnderMaintenance`, `UnderRepair`, `OutOfService`, `Retired`, `Deleted`.
         </ResponseField>
 
         <ResponseField name="name" type="string">

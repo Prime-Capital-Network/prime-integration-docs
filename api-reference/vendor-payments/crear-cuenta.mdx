@@ -1,0 +1,134 @@
+---
+title: "Crear Cuenta"
+sidebarTitle: "Crear cuenta"
+api: "POST /vendor-payments/{id}/accounts"
+---
+
+Agrega una cuenta manual al asiento contable de un pago a proveedor. Las cuentas manuales registran la contrapartida de los pagos directos a cuentas contables; el pago solo puede postearse cuando el asiento está balanceado.
+
+<Note>
+  Este endpoint requiere el scope **`VendorPayments.Write`**.
+</Note>
+
+<Info>
+  Las integraciones solo pueden gestionar las cuentas de los pagos con `beneficiaryType` `ChartOfAccount`. En los demás pagos, PrimeERP genera todas las cuentas y este endpoint responde `400 Bad Request`; para consultarlas, usa [Listar cuentas](/api-reference/vendor-payments/listar-cuentas).
+</Info>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único del pago a proveedor.
+</ParamField>
+
+### Body parameters
+
+import AccountFields from './snippets/account-body-fields.mdx'
+
+<AccountFields />
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request POST \
+  --url "https://api.primenetcloud.com/v1/vendor-payments/3125/accounts" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "chartOfAccountId": 655,
+    "description": "Alquiler de diciembre",
+    "departmentId": 3,
+    "debit": 45000.00
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/vendor-payments/3125/accounts", {
+  method: "POST",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    chartOfAccountId: 655,
+    description: "Alquiler de diciembre",
+    departmentId: 3,
+    debit: 45000.00,
+  }),
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.post(
+    "https://api.primenetcloud.com/v1/vendor-payments/3125/accounts",
+    json={
+        "chartOfAccountId": 655,
+        "description": "Alquiler de diciembre",
+        "departmentId": 3,
+        "debit": 45000.00,
+    },
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+{
+  "id": 9812
+}
+```
+
+### Response fields
+
+<ResponseField name="id" type="integer">
+  Identificador único de la cuenta creada.
+</ResponseField>
+
+### Errores
+
+<ResponseField name="400 Bad Request">
+  La solicitud será rechazada si el pago no tiene `beneficiaryType` `ChartOfAccount`, si está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica, si la cuenta contable no existe o no permite entradas, si una dimensión no existe o no es del tipo indicado, o si se envían débito y crédito a la vez.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Write` requerido.
+</ResponseField>
+
+<ResponseField name="404 Not Found">
+  No existe ningún pago a proveedor con el `id` especificado.
+</ResponseField>
+
+<RequestExample>
+
+```json
+{
+  "chartOfAccountId": 655,
+  "description": "Alquiler de diciembre",
+  "departmentId": 3,
+  "debit": 45000.00
+}
+```
+
+</RequestExample>

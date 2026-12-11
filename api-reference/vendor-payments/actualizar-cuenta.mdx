@@ -1,0 +1,130 @@
+---
+title: "Actualizar Cuenta"
+sidebarTitle: "Actualizar cuenta"
+api: "PUT /vendor-payments/{id}/accounts/{accountId}"
+---
+
+Actualiza una cuenta del asiento contable de un pago a proveedor.
+
+- En las cuentas manuales (`transactionType` `ManualInput`) se pueden cambiar todos los campos, y `chartOfAccountId` es requerido.
+- En las cuentas que PrimeERP genera automáticamente solo se actualizan `description`, `departmentId`, `costCenterId` y `projectId`; los demás campos se ignoran.
+
+<Note>
+  Este endpoint requiere el scope **`VendorPayments.Write`**.
+</Note>
+
+<Info>
+  Las integraciones solo pueden gestionar las cuentas de los pagos con `beneficiaryType` `ChartOfAccount`. En los demás pagos, PrimeERP genera todas las cuentas y este endpoint responde `400 Bad Request`; para consultarlas, usa [Listar cuentas](/api-reference/vendor-payments/listar-cuentas).
+</Info>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único del pago a proveedor.
+</ParamField>
+
+<ParamField path="accountId" type="integer" required>
+  Identificador único de la cuenta del pago.
+</ParamField>
+
+### Body parameters
+
+import AccountFields from './snippets/account-body-fields.mdx'
+
+<AccountFields />
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request PUT \
+  --url "https://api.primenetcloud.com/v1/vendor-payments/3125/accounts/9812" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "chartOfAccountId": 655,
+    "description": "Alquiler de diciembre",
+    "departmentId": 3,
+    "debit": 45000.00
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/vendor-payments/3125/accounts/9812", {
+  method: "PUT",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    chartOfAccountId: 655,
+    description: "Alquiler de diciembre",
+    departmentId: 3,
+    debit: 45000.00,
+  }),
+});
+
+console.log(response.status);
+```
+
+```python Python
+import requests
+
+response = requests.put(
+    "https://api.primenetcloud.com/v1/vendor-payments/3125/accounts/9812",
+    json={
+        "chartOfAccountId": 655,
+        "description": "Alquiler de diciembre",
+        "departmentId": 3,
+        "debit": 45000.00,
+    },
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.status_code)
+```
+
+</CodeGroup>
+
+### Response
+
+Retorna `204 No Content` si la cuenta se actualizó correctamente.
+
+### Errores
+
+<ResponseField name="400 Bad Request">
+  La solicitud será rechazada si el pago no tiene `beneficiaryType` `ChartOfAccount`, si está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica, si la cuenta contable no existe o no permite entradas, si una dimensión no existe o no es del tipo indicado, o si se envían débito y crédito a la vez.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Write` requerido.
+</ResponseField>
+
+<ResponseField name="404 Not Found">
+  No existe ningún pago a proveedor con el `id` especificado, o el `accountId` no pertenece a él.
+</ResponseField>
+
+<RequestExample>
+
+```json
+{
+  "chartOfAccountId": 655,
+  "description": "Alquiler de diciembre",
+  "departmentId": 3,
+  "debit": 45000.00
+}
+```
+
+</RequestExample>

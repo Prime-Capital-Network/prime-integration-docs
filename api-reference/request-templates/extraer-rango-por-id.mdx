@@ -81,8 +81,8 @@ print(response.json())
     "name": "string"
   },
   "groupParticipantApproval": {
-    "id": 0,
-    "name": "string"
+    "id": "All",
+    "name": "Todos"
   },
   "amountFrom": 0,
   "amountTo": 5000,
@@ -121,7 +121,7 @@ print(response.json())
   Tipo de aprobación requerida cuando `participant` es un grupo de usuarios.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del tipo de aprobación. Valores posibles: `All`, `Any`.
     </ResponseField>
 

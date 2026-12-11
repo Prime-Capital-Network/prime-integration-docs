@@ -96,8 +96,8 @@ print(response.json())
     },
     "insertedBy": "string",
     "status": {
-      "id": 0,
-      "name": "string"
+      "id": "InProgress",
+      "name": "En Progreso"
     }
   }
 ]
@@ -147,7 +147,7 @@ print(response.json())
   Estatus actual de la solicitud.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del estatus. Valores posibles: `InProgress`, `Completed`, `Rejected`, `Deleted`.
     </ResponseField>
 

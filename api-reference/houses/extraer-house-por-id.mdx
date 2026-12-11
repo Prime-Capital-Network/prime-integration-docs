@@ -85,8 +85,8 @@ print(response.json())
     "transactionNumber": 0,
     "masterBL": "string",
     "status": {
-      "id": 0,
-      "name": "string"
+      "id": "InProcess",
+      "name": "En Proceso"
     }
   },
   "quotation": {
@@ -95,16 +95,16 @@ print(response.json())
     "date": "2026-07-01"
   },
   "movementType": {
-    "id": 0,
-    "name": "string"
+    "id": "Import",
+    "name": "Importación"
   },
   "transportType": {
-    "id": 0,
-    "name": "string"
+    "id": "Air",
+    "name": "Aéreo"
   },
   "containerType": {
-    "id": 0,
-    "name": "string"
+    "id": "FCL",
+    "name": "FCL"
   },
   "customer": {
     "id": 0,
@@ -126,19 +126,19 @@ print(response.json())
     "number": "string",
     "placeOfIssue": "string",
     "type": {
-      "id": 0,
-      "name": "string"
+      "id": "Original",
+      "name": "Original"
     },
     "pier": "string",
     "terminal": "string",
     "exportReference": "string",
     "forwardingAgent": {
-      "id": 0,
-      "name": "string"
+      "id": "OriginAgent",
+      "name": "Agente en Origen"
     },
     "forDeliveryApply": {
-      "id": 0,
-      "name": "string"
+      "id": "OriginAgent",
+      "name": "Agente en Origen"
     },
     "precarriage": "string",
     "handlingInstructions": "string",
@@ -160,8 +160,8 @@ print(response.json())
     "number": "string"
   },
   "paymentType": {
-    "id": 0,
-    "name": "string"
+    "id": "Prepaid",
+    "name": "Prepago"
   },
   "bookingNumber": "string",
   "jobNumber": "string",
@@ -225,15 +225,15 @@ print(response.json())
     "id": "string"
   },
   "weightUnit": {
-    "id": 0,
-    "name": "string"
+    "id": "Kilograms",
+    "name": "Kilogramos"
   },
   "kilograms": 0,
   "tons": 0,
   "pounds": 0,
   "volumeUnit": {
-    "id": 0,
-    "name": "string"
+    "id": "CubicMeters",
+    "name": "Metros Cúbicos"
   },
   "cubicMeters": 0,
   "cubicFeet": 0,
@@ -241,8 +241,8 @@ print(response.json())
   "width": 0,
   "height": 0,
   "dimensionUnit": {
-    "id": 0,
-    "name": "string"
+    "id": "Meters",
+    "name": "Metros"
   },
   "usesDimensionVolume": false,
   "usesPackageTotals": false,
@@ -273,8 +273,8 @@ print(response.json())
   "includesInland": true,
   "includesWarehouse": true,
   "sigaTransitType": {
-    "id": 0,
-    "name": "string"
+    "id": "Export",
+    "name": "Exportación"
   },
   "transitDays": 0,
   "transitDaysTo": 0,
@@ -301,14 +301,14 @@ print(response.json())
     "name": "string"
   },
   "departureFrequency": {
-    "id": 0,
-    "name": "string"
+    "id": "Daily",
+    "name": "Diario"
   },
   "weeklyDepartures": ["Monday"],
   "monthlyDepartures": [1],
   "status": {
-    "id": 0,
-    "name": "string"
+    "id": "InProcess",
+    "name": "En Proceso"
   },
   "billingStatus": {
     "id": "AvailableForBilling",
@@ -356,8 +356,8 @@ print(response.json())
       Estatus del master.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del estatus.
+        <ResponseField name="id" type="string">
+          Identificador del estatus. Valores posibles: `InProcess`, `InPlanning`, `EnRoute`, `ConfirmArrival`, `Arrived`, `Closed`, `Deleted`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -390,8 +390,8 @@ print(response.json())
   Tipo de movimiento del house.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador del tipo de movimiento.
+    <ResponseField name="id" type="string">
+      Identificador del tipo de movimiento. Valores posibles: `Import`, `Export`, `Transshipment`, `Crosstrade`, `Transit`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -404,8 +404,8 @@ print(response.json())
   Tipo de transporte del house.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador del tipo de transporte.
+    <ResponseField name="id" type="string">
+      Identificador del tipo de transporte. Valores posibles: `Air`, `Sea`, `Ground`, `Rail`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -418,8 +418,8 @@ print(response.json())
   Tipo de contenedor del house.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador del tipo de contenedor.
+    <ResponseField name="id" type="string">
+      Identificador del tipo de contenedor. Valores posibles: `FCL`, `LCL`, `BreakBulk`, `Air`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -500,8 +500,8 @@ print(response.json())
       Tipo de BL.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del tipo de BL.
+        <ResponseField name="id" type="string">
+          Identificador del tipo de BL. Valores posibles: `DraftCopy`, `Original`, `ExpressBL`, `Copy`, `TelexRelease`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -526,8 +526,8 @@ print(response.json())
       Tipo de contacto que actúa como agente forwarder.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del tipo de contacto.
+        <ResponseField name="id" type="string">
+          Identificador del tipo de contacto. Valores posibles: `OriginAgent`, `DestinationAgent`, `Company`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -540,8 +540,8 @@ print(response.json())
       Tipo de contacto a quien aplica la entrega.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del tipo de contacto.
+        <ResponseField name="id" type="string">
+          Identificador del tipo de contacto. Valores posibles: `OriginAgent`, `DestinationAgent`, `Company`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -622,8 +622,8 @@ print(response.json())
   Tipo de pago logístico.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador del tipo de pago.
+    <ResponseField name="id" type="string">
+      Identificador del tipo de pago. Valores posibles: `Prepaid`, `Collect`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -870,8 +870,8 @@ print(response.json())
   Unidad de peso del house.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador de la unidad de peso.
+    <ResponseField name="id" type="string">
+      Identificador de la unidad de peso. Valores posibles: `Kilograms`, `Tons`, `Pounds`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -896,8 +896,8 @@ print(response.json())
   Unidad de volumen del house.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador de la unidad de volumen.
+    <ResponseField name="id" type="string">
+      Identificador de la unidad de volumen. Valores posibles: `CubicMeters`, `CubicFeet`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -930,8 +930,8 @@ print(response.json())
   Unidad de las dimensiones.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador de la unidad de dimensiones.
+    <ResponseField name="id" type="string">
+      Identificador de la unidad de dimensiones. Valores posibles: `Meters`, `Inches`, `Centimeters`, `Milimeters`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -1050,8 +1050,8 @@ print(response.json())
   Tipo de tránsito SIGA.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador del tipo de tránsito SIGA.
+    <ResponseField name="id" type="string">
+      Identificador del tipo de tránsito SIGA. Valores posibles: `Export`, `TransitHaiti`, `Import`, `Reexport`, `Transit`, `InternationalTransit`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -1148,8 +1148,8 @@ print(response.json())
   Frecuencia de salida del house.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador de la frecuencia de salida.
+    <ResponseField name="id" type="string">
+      Identificador de la frecuencia de salida. Valores posibles: `Daily`, `Weekly`, `Monthly`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -1170,7 +1170,7 @@ print(response.json())
   Estatus actual del house.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del estatus.
     </ResponseField>
 

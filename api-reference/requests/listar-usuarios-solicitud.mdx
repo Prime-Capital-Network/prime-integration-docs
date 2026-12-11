@@ -84,13 +84,13 @@ print(response.json())
       "fullName": "string"
     },
     "type": {
-      "id": 0,
-      "name": "string"
+      "id": "Authorization",
+      "name": "Autorización"
     },
     "isMandatory": true,
     "response": {
-      "id": 0,
-      "name": "string"
+      "id": "InProcess",
+      "name": "En Proceso"
     },
     "responseDate": null,
     "isCompleted": false
@@ -122,7 +122,7 @@ print(response.json())
   Tipo de participación del usuario.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del tipo. Valores posibles: `Authorization`, `Process`.
     </ResponseField>
 
@@ -140,7 +140,7 @@ print(response.json())
   Respuesta del usuario.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador de la respuesta. Valores posibles: `InProcess`, `Approved`, `Rejected`, `Processed`.
     </ResponseField>
 

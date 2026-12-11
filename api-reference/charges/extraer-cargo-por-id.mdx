@@ -91,7 +91,7 @@ print(response.json())
   "isUsedForBankingCharges": false,
   "isDescriptionFixed": false,
   "usage": {
-    "id": 0,
+    "id": "Invoice",
     "name": "General"
   },
   "hasFixedTax": true,
@@ -240,8 +240,8 @@ print(response.json())
   Uso general del cargo.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador del uso del cargo.
+    <ResponseField name="id" type="string">
+      Identificador del uso del cargo. Valores posibles: `Invoice`, `Reimbursement`.
     </ResponseField>
 
     <ResponseField name="name" type="string">

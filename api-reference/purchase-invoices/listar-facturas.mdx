@@ -261,8 +261,8 @@ print(response.json())
         "id": 0,
         "transactionNumber": 0,
         "category": {
-          "id": 0,
-          "name": "string"
+          "id": "Additional",
+          "name": "Adicionales"
         }
       },
       "master": {
@@ -274,8 +274,8 @@ print(response.json())
       "consumptionTax": 0,
       "otherTaxes": 0,
       "status": {
-        "id": 0,
-        "name": "string"
+        "id": "New",
+        "name": "Nuevo"
       },
       "insertedBy": "string",
       "insertedDate": "2026-07-01T10:00:00.000Z",
@@ -400,8 +400,8 @@ print(response.json())
           Categoría de la operación logística.
 
           <Expandable title="category">
-            <ResponseField name="id" type="integer">
-              Identificador de la categoría.
+            <ResponseField name="id" type="string">
+              Identificador de la categoría. Valores posibles: `Additional`, `CustomManagement`, `InlandFreight`, `Shipment`, `Direct`.
             </ResponseField>
 
             <ResponseField name="name" type="string">
@@ -446,8 +446,8 @@ print(response.json())
       Estatus del comprobante contable de la factura.
 
       <Expandable title="status">
-        <ResponseField name="id" type="integer">
-          Identificador del estatus.
+        <ResponseField name="id" type="string">
+          Identificador del estatus. Valores posibles: `New`, `Posted`, `Cancelled`, `Deleted`.
         </ResponseField>
 
         <ResponseField name="name" type="string">

@@ -1,0 +1,115 @@
+---
+title: "Actualizar Ajuste"
+sidebarTitle: "Actualizar ajuste"
+api: "PUT /vendor-payments/{id}/adjustments/{adjustmentId}"
+---
+
+Actualiza un ajuste de un pago a proveedor. PrimeERP recalcula el asiento contable del pago.
+
+<Note>
+  Este endpoint requiere el scope **`VendorPayments.Write`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único del pago a proveedor.
+</ParamField>
+
+<ParamField path="adjustmentId" type="integer" required>
+  Identificador único del ajuste.
+</ParamField>
+
+### Body parameters
+
+import AdjustmentFields from './snippets/adjustment-body-fields.mdx'
+
+<AdjustmentFields />
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request PUT \
+  --url "https://api.primenetcloud.com/v1/vendor-payments/3120/adjustments/77" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "adjustmentAccountId": 4,
+    "amount": 425.00
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/vendor-payments/3120/adjustments/77", {
+  method: "PUT",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    adjustmentAccountId: 4,
+    amount: 425.00,
+  }),
+});
+
+console.log(response.status); // 204
+```
+
+```python Python
+import requests
+
+response = requests.put(
+    "https://api.primenetcloud.com/v1/vendor-payments/3120/adjustments/77",
+    json={
+        "adjustmentAccountId": 4,
+        "amount": 425.00,
+    },
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.status_code)
+```
+
+</CodeGroup>
+
+### Response
+
+Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
+
+### Errores
+
+<ResponseField name="400 Bad Request">
+  La solicitud será rechazada si el pago a proveedor está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica, o si la cuenta de ajuste no existe o no está habilitada para pagos.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Write` requerido.
+</ResponseField>
+
+<ResponseField name="404 Not Found">
+  No existe ningún pago a proveedor con el `id` especificado, o el `adjustmentId` no pertenece a él.
+</ResponseField>
+
+<RequestExample>
+
+```json
+{
+  "adjustmentAccountId": 4,
+  "amount": 425.00
+}
+```
+
+</RequestExample>

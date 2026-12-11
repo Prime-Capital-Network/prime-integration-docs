@@ -1,0 +1,408 @@
+---
+title: "Obtener Cuenta Bancaria Por ID"
+sidebarTitle: "Obtener por ID"
+description: "Permite extraer una cuenta bancaria en específico mediante REST API"
+api: "GET /bank-accounts/{id}"
+---
+
+Obtén una cuenta bancaria por ID en la empresa.
+
+<Note>
+  Este endpoint requiere el scope **`BankAccounts.Read`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único de la cuenta bancaria.
+</ParamField>
+
+### Query parameters
+
+<ParamField query="include" type="string">
+  Incluye datos relacionados en la respuesta. Valores aceptados:
+
+  - `Checkbooks`: las chequeras de la cuenta.
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request GET \
+  --url "https://api.primenetcloud.com/v1/bank-accounts/3?include=Checkbooks" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  "https://api.primenetcloud.com/v1/bank-accounts/3?include=Checkbooks",
+  {
+    method: "GET",
+    headers: {
+      "X-Api-Key": "YOUR_API_KEY",
+      "X-Tenant-Id": "TENANT_ID",
+    },
+  }
+);
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.primenetcloud.com/v1/bank-accounts/3",
+    params={
+        "include": "Checkbooks",
+    },
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+{
+  "id": 3,
+  "name": "Banco Popular - Operaciones",
+  "number": "802345671",
+  "type": {
+    "id": "CheckingAccount",
+    "name": "Cuenta Corriente"
+  },
+  "account": {
+    "id": 112,
+    "code": "1-1-02-001",
+    "name": "Banco Popular Cta. Corriente"
+  },
+  "bankAssociate": {
+    "id": 845,
+    "name": "Banco Popular Dominicano"
+  },
+  "currency": {
+    "id": "DOP",
+    "name": "Peso Dominicano"
+  },
+  "shouldHaveAutomaticCheckNumbering": true,
+  "statementClosingDate": null,
+  "isReconciliationActive": true,
+  "reconciliationFileType": {
+    "id": null,
+    "name": null
+  },
+  "loan": {
+    "type": {
+      "id": null,
+      "name": ""
+    },
+    "amount": null,
+    "disbursement": null,
+    "termMonths": null,
+    "paymentFrequency": {
+      "id": null,
+      "name": ""
+    },
+    "interestRate": null,
+    "interestType": {
+      "id": null,
+      "name": ""
+    },
+    "outstandingBalance": null,
+    "remainingPayments": null
+  },
+  "creditCard": {
+    "holder": null,
+    "expirationDate": null,
+    "creditLimit": null,
+    "interestRate": null
+  },
+  "checkFormat": {
+    "id": "CHK01",
+    "name": "Cheque Banco Popular"
+  },
+  "balance": 1250340.75,
+  "insertedBy": "string",
+  "insertedDate": "2026-07-01T08:00:00.000Z",
+  "updatedBy": "string",
+  "updatedDate": "2026-07-03T11:00:00.000Z",
+  "isActive": true,
+  "checkbooks": [
+    {
+      "id": 7,
+      "start": 1001,
+      "end": 1500,
+      "lastUsed": 1042,
+      "remaining": 458,
+      "availabilityPercentage": 91.6,
+      "status": {
+        "id": "Active",
+        "name": "Activo"
+      }
+    }
+  ]
+}
+```
+
+### Response fields
+
+<ResponseField name="id" type="integer">
+  Identificador único de la cuenta bancaria.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Nombre de la cuenta bancaria.
+</ResponseField>
+
+<ResponseField name="number" type="string">
+  Número de la cuenta en el banco.
+</ResponseField>
+
+<ResponseField name="type" type="object">
+  Tipo de cuenta. Determina el tipo de pago que acepta: las cuentas corrientes y de ahorro aceptan `BankTransfer` o `Check`; las tarjetas de crédito, solo `CreditCard`.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="string">
+      Identificador del tipo. Valores posibles: `CheckingAccount`, `SavingAccount`, `ShortTermInvestment`, `LongTermInvestment`, `CreditCard`, `Loan`.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre traducido del tipo.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="account" type="object">
+  Cuenta contable asociada a la cuenta bancaria.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador de la cuenta contable.
+    </ResponseField>
+
+    <ResponseField name="code" type="string">
+      Código de la cuenta contable.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la cuenta contable.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="bankAssociate" type="object">
+  Banco de la cuenta.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador del asociado que representa al banco.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre del banco.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="currency" type="object">
+  Moneda de la cuenta. Es la moneda de los pagos que salen de ella.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="string">
+      Código de la moneda.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la moneda.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="shouldHaveAutomaticCheckNumbering" type="boolean">
+  Indica si los cheques de la cuenta se numeran automáticamente con sus chequeras.
+</ResponseField>
+
+<ResponseField name="statementClosingDate" type="string">
+  Fecha de corte del estado de cuenta, en formato ISO 8601.
+</ResponseField>
+
+<ResponseField name="isReconciliationActive" type="boolean">
+  Indica si la cuenta tiene activa la conciliación bancaria.
+</ResponseField>
+
+<ResponseField name="reconciliationFileType" type="object">
+  Formato del archivo del banco usado en la conciliación.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="string">
+      Identificador del formato.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre del formato.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="loan" type="object">
+  Datos del préstamo, cuando la cuenta es de tipo `Loan`.
+
+  <Expandable title="propiedades">
+    <ResponseField name="type" type="object">
+      Tipo de préstamo. `id` puede ser `BankLoan`, `LineOfCredit`, `Leasing`, `Intercompany` u `Other`; `name` es su nombre traducido.
+    </ResponseField>
+
+    <ResponseField name="amount" type="decimal">
+      Monto del préstamo.
+    </ResponseField>
+
+    <ResponseField name="disbursement" type="date">
+      Fecha de desembolso.
+    </ResponseField>
+
+    <ResponseField name="termMonths" type="integer">
+      Plazo del préstamo en meses.
+    </ResponseField>
+
+    <ResponseField name="paymentFrequency" type="object">
+      Frecuencia de pago. `id` puede ser `Monthly`, `Quarterly`, `Semiannually` o `Annually`; `name` es su nombre traducido.
+    </ResponseField>
+
+    <ResponseField name="interestRate" type="decimal">
+      Tasa de interés.
+    </ResponseField>
+
+    <ResponseField name="interestType" type="object">
+      Tipo de interés. `id` puede ser `Fixed` o `Variable`; `name` es su nombre traducido.
+    </ResponseField>
+
+    <ResponseField name="outstandingBalance" type="decimal">
+      Balance pendiente del préstamo.
+    </ResponseField>
+
+    <ResponseField name="remainingPayments" type="integer">
+      Cantidad de cuotas pendientes.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="creditCard" type="object">
+  Datos de la tarjeta, cuando la cuenta es de tipo `CreditCard`.
+
+  <Expandable title="propiedades">
+    <ResponseField name="holder" type="string">
+      Titular de la tarjeta.
+    </ResponseField>
+
+    <ResponseField name="expirationDate" type="date">
+      Fecha de vencimiento de la tarjeta.
+    </ResponseField>
+
+    <ResponseField name="creditLimit" type="decimal">
+      Límite de crédito.
+    </ResponseField>
+
+    <ResponseField name="interestRate" type="decimal">
+      Tasa de interés.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="checkFormat" type="object">
+  Formato de impresión de los cheques de la cuenta.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="string">
+      Identificador del formato.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre del formato.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="balance" type="decimal">
+  Balance actual de la cuenta, en su moneda.
+</ResponseField>
+
+<ResponseField name="insertedBy" type="string">
+  Usuario que creó el registro.
+</ResponseField>
+
+<ResponseField name="insertedDate" type="string">
+  Fecha y hora de creación del registro, en formato ISO 8601.
+</ResponseField>
+
+<ResponseField name="updatedBy" type="string">
+  Usuario que realizó la última actualización del registro.
+</ResponseField>
+
+<ResponseField name="updatedDate" type="string">
+  Fecha y hora de la última actualización, en formato ISO 8601.
+</ResponseField>
+
+<ResponseField name="isActive" type="boolean">
+  Indica si la cuenta bancaria está activa. Solo las cuentas activas pueden usarse en pagos nuevos.
+</ResponseField>
+
+<ResponseField name="checkbooks" type="array">
+  Chequeras de la cuenta. Solo se incluye con `include=Checkbooks`; en los demás casos es `null`.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador de la chequera.
+    </ResponseField>
+
+    <ResponseField name="start" type="integer">
+      Primer número de cheque de la chequera.
+    </ResponseField>
+
+    <ResponseField name="end" type="integer">
+      Último número de cheque de la chequera.
+    </ResponseField>
+
+    <ResponseField name="lastUsed" type="integer">
+      Último número de cheque usado.
+    </ResponseField>
+
+    <ResponseField name="remaining" type="integer">
+      Cantidad de cheques disponibles.
+    </ResponseField>
+
+    <ResponseField name="availabilityPercentage" type="decimal">
+      Porcentaje de cheques disponibles.
+    </ResponseField>
+
+    <ResponseField name="status" type="object">
+      Estatus de la chequera. `id` puede ser `Active`, `Closed` o `Deleted`; `name` es su nombre traducido.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ninguna cuenta bancaria con el `id` especificado en la URL.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `BankAccounts.Read` requerido.
+</ResponseField>

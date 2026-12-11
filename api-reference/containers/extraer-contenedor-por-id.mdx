@@ -93,14 +93,14 @@ print(response.json())
     "id": 45
   },
   "weightUnit": {
-    "id": 0,
-    "name": "string"
+    "id": "Kilograms",
+    "name": "Kilogramos"
   },
   "kilograms": 0,
   "pounds": 0,
   "volumeUnit": {
-    "id": 0,
-    "name": "string"
+    "id": "CubicMeters",
+    "name": "Metros Cúbicos"
   },
   "cubicMeters": 0,
   "cubicFeet": 0,
@@ -121,8 +121,8 @@ print(response.json())
   "width": 2,
   "height": 2,
   "dimensionUnit": {
-    "id": 0,
-    "name": "string"
+    "id": "Meters",
+    "name": "Metros"
   },
   "insertedBy": "string",
   "insertedDate": "2026-07-01T08:00:00.000Z",
@@ -228,8 +228,8 @@ print(response.json())
   Unidad de peso del contenedor.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador de la unidad de peso.
+    <ResponseField name="id" type="string">
+      Identificador de la unidad de peso. Valores posibles: `Kilograms`, `Tons`, `Pounds`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -250,8 +250,8 @@ print(response.json())
   Unidad de volumen del contenedor.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador de la unidad de volumen.
+    <ResponseField name="id" type="string">
+      Identificador de la unidad de volumen. Valores posibles: `CubicMeters`, `CubicFeet`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
@@ -330,8 +330,8 @@ print(response.json())
   Unidad de las dimensiones (`length`, `width`, `height`).
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador de la unidad de dimensión.
+    <ResponseField name="id" type="string">
+      Identificador de la unidad de dimensión. Valores posibles: `Meters`, `Inches`, `Centimeters`, `Milimeters`.
     </ResponseField>
 
     <ResponseField name="name" type="string">

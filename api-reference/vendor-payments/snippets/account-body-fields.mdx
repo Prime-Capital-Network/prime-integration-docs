@@ -1,0 +1,29 @@
+<ParamField body="chartOfAccountId" type="integer" required>
+  Identificador de la cuenta contable (ver [Listar cuentas contables](/api-reference/chart-of-accounts/listar-cuentas-contables)).
+
+  - Debe permitir entradas (campo `isInputAllowed` como `true`).
+</ParamField>
+
+<ParamField body="description" type="string">
+  Descripción de la línea del asiento. Máximo 250 caracteres.
+</ParamField>
+
+<ParamField body="departmentId" type="integer">
+  Identificador del departamento (ver [Listar dimensiones](/api-reference/dimensions/listar-dimensiones)). Debe ser una dimensión de tipo departamento.
+</ParamField>
+
+<ParamField body="costCenterId" type="integer">
+  Identificador del centro de costo. Debe ser una dimensión de tipo centro de costo.
+</ParamField>
+
+<ParamField body="projectId" type="integer">
+  Identificador del proyecto. Debe ser una dimensión de tipo proyecto.
+</ParamField>
+
+<ParamField body="debit" type="decimal">
+  Monto al débito, en la moneda del pago.
+</ParamField>
+
+<ParamField body="credit" type="decimal">
+  Monto al crédito, en la moneda del pago. Una cuenta lleva débito o crédito, no ambos.
+</ParamField>

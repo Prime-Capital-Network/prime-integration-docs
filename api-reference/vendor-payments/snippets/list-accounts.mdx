@@ -1,0 +1,61 @@
+<ResponseField name="id" type="integer">
+  Identificador único de la cuenta del pago.
+</ResponseField>
+
+<ResponseField name="chartOfAccount" type="object">
+  Cuenta contable.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador de la cuenta contable.
+    </ResponseField>
+
+    <ResponseField name="code" type="string">
+      Código de la cuenta contable.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la cuenta contable.
+    </ResponseField>
+
+    <ResponseField name="useDepartment" type="object">
+      Uso del departamento en la cuenta. `id` puede ser `Mandatory`, `Optional` o `Disabled`; `name` es su nombre traducido.
+    </ResponseField>
+
+    <ResponseField name="useCostCenter" type="object">
+      Uso del centro de costo en la cuenta. `id` puede ser `Mandatory`, `Optional` o `Disabled`; `name` es su nombre traducido.
+    </ResponseField>
+
+    <ResponseField name="useProject" type="object">
+      Uso del proyecto en la cuenta. `id` puede ser `Mandatory`, `Optional` o `Disabled`; `name` es su nombre traducido.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  Descripción de la línea del asiento.
+</ResponseField>
+
+<ResponseField name="department" type="object">
+  Departamento. Contiene `id` y `name`.
+</ResponseField>
+
+<ResponseField name="costCenter" type="object">
+  Centro de costo. Contiene `id` y `name`.
+</ResponseField>
+
+<ResponseField name="project" type="object">
+  Proyecto. Contiene `id` y `name`.
+</ResponseField>
+
+<ResponseField name="debit" type="decimal">
+  Monto al débito, en la moneda del pago.
+</ResponseField>
+
+<ResponseField name="credit" type="decimal">
+  Monto al crédito, en la moneda del pago.
+</ResponseField>
+
+<ResponseField name="transactionType" type="object">
+  Origen de la cuenta. `ManualInput` identifica las cuentas manuales; los demás valores (`BankAccount`, `AccountPayable`, `AdjustmentAccount`, etc.) son cuentas que PrimeERP genera automáticamente. `name` es su nombre traducido.
+</ResponseField>

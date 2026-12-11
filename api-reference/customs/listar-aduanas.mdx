@@ -247,12 +247,12 @@ print(response.json())
         "name": "string"
       },
       "transportType": {
-        "id": 0,
-        "name": "string"
+        "id": "Air",
+        "name": "Aéreo"
       },
       "declarationStatus": {
-        "id": 0,
-        "name": "string"
+        "id": "InProgress",
+        "name": "En Progreso"
       },
       "inspectedDate": "2026-07-02T10:00:00.000Z",
       "appraisedDate": "2026-07-03T10:00:00.000Z",
@@ -403,8 +403,8 @@ print(response.json())
       Tipo de transporte del house asociado.
 
       <Expandable title="transportType">
-        <ResponseField name="id" type="integer">
-          Identificador del tipo de transporte.
+        <ResponseField name="id" type="string">
+          Identificador del tipo de transporte. Valores posibles: `Air`, `Sea`, `Ground`, `Rail`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -417,8 +417,8 @@ print(response.json())
       Estatus de la declaración.
 
       <Expandable title="declarationStatus">
-        <ResponseField name="id" type="integer">
-          Identificador del estatus de la declaración.
+        <ResponseField name="id" type="string">
+          Identificador del estatus de la declaración. Valores posibles: `Expired`, `ToExpire`, `InProgress`.
         </ResponseField>
 
         <ResponseField name="name" type="string">

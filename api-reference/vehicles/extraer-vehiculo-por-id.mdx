@@ -90,14 +90,14 @@ print(response.json())
   "passengers": 0,
   "capacityValue": 0,
   "capacityUnit": {
-    "id": 0,
-    "name": "string"
+    "id": "Kilograms",
+    "name": "Kilogramos"
   },
   "acquiredMileage": 0,
   "actualMileage": 0,
   "mileageUnit": {
-    "id": 0,
-    "name": "string"
+    "id": "Kilometers",
+    "name": "Kilómetros"
   },
   "fuelType": {
     "id": 0,
@@ -105,13 +105,13 @@ print(response.json())
   },
   "fuelCapacity": 0,
   "fuelCapacityUnit": {
-    "id": 0,
-    "name": "string"
+    "id": "Liters",
+    "name": "Litros"
   },
   "horsePower": 0,
   "vehicleOwnership": {
-    "id": 0,
-    "name": "string"
+    "id": "Owned",
+    "name": "Propio"
   },
   "vendor": {
     "id": 0,
@@ -134,15 +134,15 @@ print(response.json())
   "length": 0,
   "height": 0,
   "dimensionUnit": {
-    "id": 0,
-    "name": "string"
+    "id": "CubicMeters",
+    "name": "Metros Cúbicos"
   },
   "cargoFront": 0,
   "cargoLength": 0,
   "cargoHeight": 0,
   "dimensionUnitCargo": {
-    "id": 0,
-    "name": "string"
+    "id": "CubicMeters",
+    "name": "Metros Cúbicos"
   },
   "doors": 0,
   "combinedCapacity": 0,
@@ -155,8 +155,8 @@ print(response.json())
   "cancelledDate": "2026-07-13T11:28:55.000Z",
   "cancelledReason": "string",
   "status": {
-    "id": 0,
-    "name": "string"
+    "id": "Active",
+    "name": "Activo"
   }
 }
 ```
@@ -249,7 +249,7 @@ print(response.json())
   Unidad de medida de la capacidad (peso).
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador de la unidad de capacidad.
 
       Valores aceptados:
@@ -277,7 +277,7 @@ print(response.json())
   Unidad de medida del millaje.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador de la unidad de millaje.
 
       Valores aceptados:
@@ -314,7 +314,7 @@ print(response.json())
   Unidad de medida de la capacidad de combustible.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador de la unidad de capacidad de combustible.
 
       Valores aceptados:
@@ -337,7 +337,7 @@ print(response.json())
   Tipo de propiedad del vehículo.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del tipo de propiedad.
 
       Valores aceptados:
@@ -428,7 +428,7 @@ print(response.json())
   Unidad de medida de las dimensiones del vehículo.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador de la unidad de dimensión.
 
       Valores aceptados:
@@ -459,7 +459,7 @@ print(response.json())
   Unidad de medida de las dimensiones del área de carga.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador de la unidad de dimensión de carga.
 
       Valores aceptados:
@@ -518,7 +518,7 @@ print(response.json())
   Estatus del vehículo.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del estatus. Valores posibles:
 
       - `Active`

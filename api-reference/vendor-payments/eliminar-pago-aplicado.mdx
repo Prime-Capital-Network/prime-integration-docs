@@ -1,0 +1,84 @@
+---
+title: "Eliminar Pago Aplicado"
+sidebarTitle: "Eliminar pago aplicado"
+api: "DELETE /vendor-payments/{id}/payments/{paymentId}"
+---
+
+Elimina un documento pagado de un pago a proveedor. El documento vuelve a quedar pendiente por el monto que se le había aplicado.
+
+<Note>
+  Este endpoint requiere el scope **`VendorPayments.Write`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único del pago a proveedor.
+</ParamField>
+
+<ParamField path="paymentId" type="integer" required>
+  Identificador único del pago aplicado a eliminar.
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request DELETE \
+  --url "https://api.primenetcloud.com/v1/vendor-payments/3120/payments/5210" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/vendor-payments/3120/payments/5210", {
+  method: "DELETE",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+  },
+});
+
+console.log(response.status); // 204
+```
+
+```python Python
+import requests
+
+response = requests.delete(
+    "https://api.primenetcloud.com/v1/vendor-payments/3120/payments/5210",
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.status_code)
+```
+
+</CodeGroup>
+
+### Response
+
+Si la eliminación es exitosa, el endpoint retorna `204 No Content` sin body.
+
+### Errores
+
+<ResponseField name="400 Bad Request">
+  La solicitud será rechazada si el pago a proveedor está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Write` requerido.
+</ResponseField>
+
+<ResponseField name="404 Not Found">
+  No existe ningún pago a proveedor con el `id` especificado, o el `paymentId` no pertenece a él.
+</ResponseField>

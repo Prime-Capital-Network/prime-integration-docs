@@ -1,0 +1,277 @@
+---
+title: "Listar"
+sidebarTitle: "Listar"
+description: "Permite listar las cuentas bancarias mediante REST API"
+api: "GET /bank-accounts"
+---
+
+Obtén una lista paginada de las cuentas bancarias de la empresa. Usa su `id` como `bankAccountId` al [crear un pago a proveedor](/api-reference/vendor-payments/crear-pagos).
+
+<Note>
+  Este endpoint requiere el scope **`BankAccounts.Read`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Query parameters
+
+<ParamField query="filter_by" type="string">
+  Valores aceptados:
+
+  - `Active`
+</ParamField>
+
+<ParamField query="IsReconciliationActive" type="boolean">
+  Filtra las cuentas según tengan activa la conciliación bancaria.
+</ParamField>
+
+<ParamField query="skip" default="0" type="integer">
+  Número de registros a omitir desde el inicio de los resultados. Utilizado junto con `take` para paginar los resultados.
+</ParamField>
+
+<ParamField query="take" default="20" type="integer">
+  Número de registros a retornar. Por defecto `20`, máximo `100`.
+</ParamField>
+
+<ParamField query="Name" type="StringSearchFilter">
+  Filtra por el nombre de la cuenta bancaria.
+</ParamField>
+
+<ParamField query="Number" type="StringSearchFilter">
+  Filtra por el número de la cuenta bancaria.
+</ParamField>
+
+<ParamField query="Type" type="EnumSearchFilter">
+  Filtra por el tipo de cuenta. Valores aceptados: `CheckingAccount`, `SavingAccount`, `ShortTermInvestment`, `LongTermInvestment`, `CreditCard`, `Loan`.
+</ParamField>
+
+<ParamField query="Account.Code" type="StringSearchFilter">
+  Filtra por el código de la cuenta contable asociada.
+</ParamField>
+
+<ParamField query="BankAssociate.Name" type="StringSearchFilter">
+  Filtra por el nombre del banco.
+</ParamField>
+
+<ParamField query="Currency.Id" type="StringSearchFilter">
+  Filtra por el código de la moneda.
+</ParamField>
+
+<ParamField query="Loan.Amount" type="RangeSearchFilter<decimal>">
+  Filtra por el monto del préstamo.
+</ParamField>
+
+<ParamField query="IsActive" type="BooleanSearchFilter">
+  Filtra por el estado activo de la cuenta.
+</ParamField>
+
+Consulta [Filtros avanzados](/api-reference/filtros-avanzados) para la sintaxis de cada tipo de filtro.
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request GET \
+  --url "https://api.primenetcloud.com/v1/bank-accounts?filter_by=Active&take=20" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  "https://api.primenetcloud.com/v1/bank-accounts?filter_by=Active&take=20",
+  {
+    method: "GET",
+    headers: {
+      "X-Api-Key": "YOUR_API_KEY",
+      "X-Tenant-Id": "TENANT_ID",
+    },
+  }
+);
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.primenetcloud.com/v1/bank-accounts",
+    params={
+        "filter_by": "Active",
+        "take": 20,
+    },
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+{
+  "totalCount": 2,
+  "data": [
+    {
+      "id": 3,
+      "name": "Banco Popular - Operaciones",
+      "number": "802345671",
+      "type": {
+        "id": "CheckingAccount",
+        "name": "Cuenta Corriente"
+      },
+      "account": {
+        "id": 112,
+        "code": "1-1-02-001"
+      },
+      "bankAssociate": {
+        "name": "Banco Popular Dominicano"
+      },
+      "currency": {
+        "id": "DOP"
+      },
+      "loan": {
+        "amount": null
+      },
+      "balance": 1250340.75,
+      "isActive": true
+    },
+    {
+      "id": 5,
+      "name": "Banreservas - Dólares",
+      "number": "960112233",
+      "type": {
+        "id": "SavingAccount",
+        "name": "Cuenta de Ahorros"
+      },
+      "account": {
+        "id": 115,
+        "code": "1-1-02-004"
+      },
+      "bankAssociate": {
+        "name": "Banco de Reservas"
+      },
+      "currency": {
+        "id": "USD"
+      },
+      "loan": {
+        "amount": null
+      },
+      "balance": 48210.00,
+      "isActive": true
+    }
+  ]
+}
+```
+
+### Response fields
+
+<ResponseField name="totalCount" type="integer">
+  Cantidad total de cuentas bancarias que cumplen los filtros, sin considerar la paginación.
+</ResponseField>
+
+<ResponseField name="data" type="array">
+  Cuentas bancarias de la página solicitada.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador único de la cuenta bancaria.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la cuenta bancaria.
+    </ResponseField>
+
+    <ResponseField name="number" type="string">
+      Número de la cuenta en el banco.
+    </ResponseField>
+
+    <ResponseField name="type" type="object">
+      Tipo de cuenta.
+
+      <Expandable title="propiedades">
+        <ResponseField name="id" type="string">
+          Identificador del tipo. Valores posibles: `CheckingAccount`, `SavingAccount`, `ShortTermInvestment`, `LongTermInvestment`, `CreditCard`, `Loan`.
+        </ResponseField>
+
+        <ResponseField name="name" type="string">
+          Nombre traducido del tipo.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="account" type="object">
+      Cuenta contable asociada a la cuenta bancaria.
+
+      <Expandable title="propiedades">
+        <ResponseField name="id" type="integer">
+          Identificador de la cuenta contable.
+        </ResponseField>
+
+        <ResponseField name="code" type="string">
+          Código de la cuenta contable.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="bankAssociate" type="object">
+      Banco de la cuenta.
+
+      <Expandable title="propiedades">
+        <ResponseField name="name" type="string">
+          Nombre del banco.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="currency" type="object">
+      Moneda de la cuenta. Es la moneda de los pagos que salen de ella.
+
+      <Expandable title="propiedades">
+        <ResponseField name="id" type="string">
+          Código de la moneda.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="loan" type="object">
+      Datos del préstamo, cuando la cuenta es de tipo `Loan`.
+
+      <Expandable title="propiedades">
+        <ResponseField name="amount" type="decimal">
+          Monto del préstamo.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="balance" type="decimal">
+      Balance actual de la cuenta, en su moneda.
+    </ResponseField>
+
+    <ResponseField name="isActive" type="boolean">
+      Indica si la cuenta bancaria está activa.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Errores
+
+<ResponseField name="400 Bad Request">
+  El valor de `take` está fuera del rango permitido (1 a 100).
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `BankAccounts.Read` requerido.
+</ResponseField>

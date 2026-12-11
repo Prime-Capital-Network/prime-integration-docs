@@ -294,6 +294,30 @@
                 ]
               },
               {
+                "group": "Pagos a Proveedores",
+                "pages": [
+                  "api-reference/vendor-payments/listar-pagos",
+                  "api-reference/vendor-payments/extraer-pago-por-id",
+                  "api-reference/vendor-payments/crear-pagos",
+                  "api-reference/vendor-payments/actualizar-pagos",
+                  "api-reference/vendor-payments/listar-pagos-aplicados",
+                  "api-reference/vendor-payments/extraer-pago-aplicado-por-id",
+                  "api-reference/vendor-payments/crear-pago-aplicado",
+                  "api-reference/vendor-payments/actualizar-pago-aplicado",
+                  "api-reference/vendor-payments/eliminar-pago-aplicado",
+                  "api-reference/vendor-payments/listar-ajustes",
+                  "api-reference/vendor-payments/extraer-ajuste-por-id",
+                  "api-reference/vendor-payments/crear-ajuste",
+                  "api-reference/vendor-payments/actualizar-ajuste",
+                  "api-reference/vendor-payments/eliminar-ajuste",
+                  "api-reference/vendor-payments/listar-cuentas",
+                  "api-reference/vendor-payments/extraer-cuenta-por-id",
+                  "api-reference/vendor-payments/crear-cuenta",
+                  "api-reference/vendor-payments/actualizar-cuenta",
+                  "api-reference/vendor-payments/eliminar-cuenta"
+                ]
+              },
+              {
                 "group": "Facturas por Cobrar",
                 "pages": [
                   "api-reference/sales-invoices/listar-facturas",
@@ -346,7 +370,7 @@
                   "api-reference/request-templates/extraer-rango-por-id"
                 ]
               },
-               {
+              {
                 "group": "Vehículos",
                 "pages": [
                   "api-reference/vehicles/listar-vehiculos",
@@ -400,6 +424,41 @@
                 "pages": [
                   "api-reference/payment-terms/listar-terminos-pago",
                   "api-reference/payment-terms/extraer-termino-pago-por-id"
+                ]
+              },
+              {
+                "group": "Cuentas Bancarias",
+                "pages": [
+                  "api-reference/bank-accounts/listar-cuentas-bancarias",
+                  "api-reference/bank-accounts/extraer-cuenta-bancaria-por-id"
+                ]
+              },
+              {
+                "group": "Cuentas de Ajuste",
+                "pages": [
+                  "api-reference/adjustment-accounts/listar-cuentas-ajuste",
+                  "api-reference/adjustment-accounts/extraer-cuenta-ajuste-por-id"
+                ]
+              },
+              {
+                "group": "Cajas Chicas",
+                "pages": [
+                  "api-reference/petty-cash/listar-cajas-chicas",
+                  "api-reference/petty-cash/extraer-caja-chica-por-id"
+                ]
+              },
+              {
+                "group": "Cuentas Contables",
+                "pages": [
+                  "api-reference/chart-of-accounts/listar-cuentas-contables",
+                  "api-reference/chart-of-accounts/extraer-cuenta-contable-por-id"
+                ]
+              },
+              {
+                "group": "Dimensiones",
+                "pages": [
+                  "api-reference/dimensions/listar-dimensiones",
+                  "api-reference/dimensions/extraer-dimension-por-id"
                 ]
               },
               {

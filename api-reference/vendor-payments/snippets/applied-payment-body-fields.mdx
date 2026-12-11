@@ -1,0 +1,37 @@
+<ParamField body="documentType" type="string" required>
+  Tipo del documento al que se aplica el pago. Valores aceptados:
+
+  - `PurchaseInvoice` (Factura de compra)
+  - `CreditNote` (Nota de crédito)
+  - `DebitNote` (Nota de débito)
+  - `Reimbursement` (Reembolso por pagar)
+  - `VendorPayment` (Pago a proveedor con monto pendiente por aplicar)
+  - `OpeningPurchaseInvoice` (Factura de compra de saldo inicial)
+  - `OpeningCreditNote` (Nota de crédito de saldo inicial)
+  - `OpeningReimbursement` (Reembolso de saldo inicial)
+  - `OpeningVendorPayment` (Pago a proveedor de saldo inicial)
+</ParamField>
+
+<ParamField body="documentId" type="integer" required>
+  Identificador del documento al que se aplica el pago.
+
+  - El documento debe estar posteado (campo `status` como `Posted`), salvo los de saldo inicial.
+  - Un mismo documento no puede aplicarse más de una vez en el mismo pago.
+  - Un pago no puede aplicarse a sí mismo.
+</ParamField>
+
+<ParamField body="amount" type="decimal" required>
+  Monto aplicado al documento, en la moneda del pago (la de su cuenta bancaria).
+
+  - Para `CreditNote`, `VendorPayment`, `OpeningCreditNote` y `OpeningVendorPayment` puede ser positivo o negativo, pero no cero.
+  - Para el resto de tipos debe ser mayor que cero.
+  - No puede exceder el total por pagar del documento.
+  - Al agregarlo a un pago existente, tampoco puede exceder el monto pendiente por aplicar del pago (`pendingAmount`).
+</ParamField>
+
+<ParamField body="exchangeRate" type="decimal">
+  Tasa de cambio entre la moneda del documento y la del pago. Debe ser mayor que cero.
+
+  - Si ambas monedas son iguales, se asigna `1` y se ignora el valor enviado.
+  - Si las monedas son distintas y el campo es `null`, se asigna la tasa vigente en la fecha del documento.
+</ParamField>

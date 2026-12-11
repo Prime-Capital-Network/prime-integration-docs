@@ -1,0 +1,181 @@
+---
+title: "Listar"
+sidebarTitle: "Listar"
+description: "Permite listar las cuentas de ajuste mediante REST API"
+api: "GET /adjustment-accounts"
+---
+
+Obtén una lista de las cuentas de ajuste de la empresa. Usa su `id` como `adjustmentAccountId` al [agregar un ajuste a un pago a proveedor](/api-reference/vendor-payments/crear-ajuste).
+
+<Note>
+  Este endpoint requiere el scope **`AdjustmentAccounts.Read`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Query parameters
+
+<ParamField query="filter_by" type="string">
+  Valores aceptados:
+
+  - `Active`
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request GET \
+  --url "https://api.primenetcloud.com/v1/adjustment-accounts?filter_by=Active" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  "https://api.primenetcloud.com/v1/adjustment-accounts?filter_by=Active",
+  {
+    method: "GET",
+    headers: {
+      "X-Api-Key": "YOUR_API_KEY",
+      "X-Tenant-Id": "TENANT_ID",
+    },
+  }
+);
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.primenetcloud.com/v1/adjustment-accounts",
+    params={
+        "filter_by": "Active",
+    },
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+[
+  {
+    "id": 4,
+    "name": "Comisión bancaria",
+    "adjustmentType": {
+      "id": "Debit",
+      "name": "A Débito"
+    },
+    "toBeUsedIn": {
+      "id": "Payments",
+      "name": "Pagos"
+    },
+    "chartOfAccount": {
+      "id": 610,
+      "code": "6-1-05-002",
+      "name": "Gastos bancarios"
+    },
+    "isActive": true
+  },
+  {
+    "id": 6,
+    "name": "Descuento por pronto pago",
+    "adjustmentType": {
+      "id": "Credit",
+      "name": "A Crédito"
+    },
+    "toBeUsedIn": {
+      "id": "Payments",
+      "name": "Pagos"
+    },
+    "chartOfAccount": {
+      "id": 702,
+      "code": "4-2-01-003",
+      "name": "Descuentos obtenidos"
+    },
+    "isActive": true
+  }
+]
+```
+
+### Response fields
+
+<ResponseField name="id" type="integer">
+  Identificador único de la cuenta de ajuste.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Nombre de la cuenta de ajuste.
+</ResponseField>
+
+<ResponseField name="adjustmentType" type="object">
+  Tipo de ajuste.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="string">
+      Identificador del tipo. Valores posibles: `Debit`, `Credit`.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre traducido del tipo.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="toBeUsedIn" type="object">
+  Documentos en los que se puede usar la cuenta de ajuste. Los pagos a proveedores solo aceptan las de `Payments`.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="string">
+      Identificador del uso. Valores posibles: `Income` (recibos de ingreso), `Payments` (pagos a proveedores).
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre traducido del uso.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="chartOfAccount" type="object">
+  Cuenta contable a la que se registra el ajuste.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador de la cuenta contable.
+    </ResponseField>
+
+    <ResponseField name="code" type="string">
+      Código de la cuenta contable.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la cuenta contable.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="isActive" type="boolean">
+  Indica si la cuenta de ajuste está activa.
+</ResponseField>
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `AdjustmentAccounts.Read` requerido.
+</ResponseField>

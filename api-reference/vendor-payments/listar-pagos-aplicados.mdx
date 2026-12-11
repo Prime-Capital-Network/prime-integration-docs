@@ -1,0 +1,109 @@
+---
+title: "Listar Pagos Aplicados"
+sidebarTitle: "Listar pagos aplicados"
+api: "GET /vendor-payments/{id}/payments"
+---
+
+Obtén los documentos pagados con un pago a proveedor.
+
+<Note>
+  Este endpoint requiere el scope **`VendorPayments.Read`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Path parameters
+
+<ParamField path="id" type="integer" required>
+  Identificador único del pago a proveedor.
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request GET \
+  --url "https://api.primenetcloud.com/v1/vendor-payments/3120/payments" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch("https://api.primenetcloud.com/v1/vendor-payments/3120/payments", {
+  method: "GET",
+  headers: {
+    "X-Api-Key": "YOUR_API_KEY",
+    "X-Tenant-Id": "TENANT_ID",
+  },
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.primenetcloud.com/v1/vendor-payments/3120/payments",
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+[
+  {
+    "id": 5210,
+    "document": {
+      "id": 9081,
+      "type": {
+        "id": "PurchaseInvoice",
+        "name": "Factura por Pagar"
+      },
+      "journalNumber": 7730,
+      "transactionNumber": 4410,
+      "date": "2026-11-20",
+      "dueDate": "2026-12-20T00:00:00",
+      "number": "F-000873",
+      "ncf": "B0100000873",
+      "reference": "Flete Santo Domingo - Santiago",
+      "totalToPay": 0,
+      "totalAmount": 125000.00
+    },
+    "amount": 125000.00,
+    "exchangeRate": 1,
+    "totalRetention": 0,
+    "paidRetention": 0
+  }
+]
+```
+
+### Response fields
+
+import AppliedPayments from './snippets/list-applied-payments.mdx'
+
+<AppliedPayments />
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Read` requerido.
+</ResponseField>
+
+<ResponseField name="404 Not Found">
+  No existe ningún pago a proveedor con el `id` especificado.
+</ResponseField>

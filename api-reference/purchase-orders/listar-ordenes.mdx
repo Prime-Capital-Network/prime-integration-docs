@@ -190,8 +190,8 @@ print(response.json())
         "name": "string"
       },
       "billingPurpose": {
-        "id": 0,
-        "name": "string"
+        "id": "SupplierInvoice",
+        "name": "Factura de Proveedor"
       },
       "identityDocument": {
         "mask": "string"
@@ -264,7 +264,7 @@ print(response.json())
       Propósito de facturación de la orden.
 
       <Expandable title="billingPurpose">
-        <ResponseField name="id" type="integer">
+        <ResponseField name="id" type="string">
           Identificador del propósito de facturación.
 
           Valores posibles:

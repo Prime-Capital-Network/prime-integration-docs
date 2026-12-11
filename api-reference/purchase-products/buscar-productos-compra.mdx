@@ -109,15 +109,15 @@ print(response.json())
         "name": "Lubricantes",
         "account": {
           "useDepartment": {
-            "id": 0,
+            "id": "Mandatory",
             "name": "Obligatorio"
           },
           "useCostCenter": {
-            "id": 1,
+            "id": "Optional",
             "name": "Opcional"
           },
           "useProject": {
-            "id": 2,
+            "id": "Disabled",
             "name": "Deshabilitado"
           }
         }
@@ -146,7 +146,7 @@ print(response.json())
       Aplicabilidad del producto de compra.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
+        <ResponseField name="id" type="string">
           Identificador de la aplicabilidad.
 
           Valores posibles:
@@ -185,7 +185,7 @@ print(response.json())
               Uso de departamento en la cuenta contable.
 
               <Expandable title="propiedades">
-                <ResponseField name="id" type="integer">
+                <ResponseField name="id" type="string">
                   Identificador del uso.
 
                   Valores posibles:

@@ -74,16 +74,16 @@ print(response.json())
     "id": 4,
     "name": "Vale de caja chica por factura",
     "authorization": {
-      "id": 0,
-      "name": "string"
+      "id": "NotApplicable",
+      "name": "No Aplica"
     },
     "authParticipant": {
       "type": "User",
       "id": "string"
     },
     "groupParticipantApproval": {
-      "id": 0,
-      "name": "string"
+      "id": "All",
+      "name": "Todos"
     },
     "processParticipant": {
       "type": "User",
@@ -91,8 +91,8 @@ print(response.json())
     }
   },
   "authResponse": {
-    "id": 0,
-    "name": "string"
+    "id": "Approved",
+    "name": "Aprobado"
   },
   "subject": "Reembolso de factura DGV-002145",
   "description": "string",
@@ -102,8 +102,8 @@ print(response.json())
     "isRequestAmountRequired": true
   },
   "originType": {
-    "id": 0,
-    "name": "string"
+    "id": "SingleOrigin",
+    "name": "Origen único"
   },
   "originOperationId": 8410,
   "originOperationIds": [8410],
@@ -112,8 +112,8 @@ print(response.json())
     "number": 0,
     "date": "2026-07-01T00:00:00Z",
     "documentType": {
-      "id": 0,
-      "name": "string"
+      "id": "PurchaseInvoice",
+      "name": "Factura por Pagar"
     },
     "associate": {
       "id": 0,
@@ -147,8 +147,8 @@ print(response.json())
   },
   "amount": 0,
   "status": {
-    "id": 0,
-    "name": "string"
+    "id": "InProgress",
+    "name": "En Progreso"
   },
   "insertedBy": "string",
   "insertedByUser": {
@@ -193,7 +193,7 @@ print(response.json())
       Tipo de autorización configurado en la plantilla.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
+        <ResponseField name="id" type="string">
           Identificador del tipo de autorización. Valores posibles: `NotApplicable`, `Basic`, `Range`.
         </ResponseField>
 
@@ -221,7 +221,7 @@ print(response.json())
       Tipo de aprobación requerida cuando el participante es un grupo de usuarios.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
+        <ResponseField name="id" type="string">
           Identificador del tipo de aprobación. Valores posibles: `All`, `Any`.
         </ResponseField>
 
@@ -251,7 +251,7 @@ print(response.json())
   Respuesta de autorización de la solicitud.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador de la respuesta. Valores posibles: `Unassigned`, `Approved`, `Rejected`.
     </ResponseField>
 
@@ -291,7 +291,7 @@ print(response.json())
   Tipo de origen de la solicitud.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del tipo de origen. Valores posibles: `SingleOrigin`, `MultipleOrigins`.
     </ResponseField>
 
@@ -417,7 +417,7 @@ print(response.json())
       Tipo de documento de origen.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
+        <ResponseField name="id" type="string">
           Identificador del tipo de documento. Valores posibles: `PurchaseInvoice`, `PurchaseCreditNote`, `ReimbursementLiability`.
         </ResponseField>
 
@@ -539,7 +539,7 @@ print(response.json())
   Estatus actual de la solicitud.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
+    <ResponseField name="id" type="string">
       Identificador del estatus. Valores posibles: `InProgress`, `Completed`, `Rejected`, `Deleted`.
     </ResponseField>
 

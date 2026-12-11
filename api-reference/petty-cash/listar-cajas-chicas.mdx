@@ -1,0 +1,142 @@
+---
+title: "Listar"
+sidebarTitle: "Listar"
+description: "Permite listar las cajas chicas mediante REST API"
+api: "GET /petty-cash"
+---
+
+Obtén una lista de las cajas chicas de la empresa. Usa su `id` como `pettyCashId` al [crear un pago a proveedor](/api-reference/vendor-payments/crear-pagos) con beneficiario `PettyCash`.
+
+<Note>
+  Este endpoint requiere el scope **`PettyCash.Read`**.
+</Note>
+
+### Headers
+
+<ParamField header="X-Tenant-Id" type="string" required>
+  Identificador del tenant al cual pertenece el API Key.
+</ParamField>
+
+### Query parameters
+
+<ParamField query="filter_by" type="string">
+  Valores aceptados:
+
+  - `Active`
+</ParamField>
+
+### Example request
+
+<CodeGroup>
+
+```bash curl
+curl --request GET \
+  --url "https://api.primenetcloud.com/v1/petty-cash?filter_by=Active" \
+  --header "X-Api-Key: YOUR_API_KEY" \
+  --header "X-Tenant-Id: TENANT_ID"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  "https://api.primenetcloud.com/v1/petty-cash?filter_by=Active",
+  {
+    method: "GET",
+    headers: {
+      "X-Api-Key": "YOUR_API_KEY",
+      "X-Tenant-Id": "TENANT_ID",
+    },
+  }
+);
+
+const data = await response.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.primenetcloud.com/v1/petty-cash",
+    params={
+        "filter_by": "Active",
+    },
+    headers={
+        "X-Api-Key": "YOUR_API_KEY",
+        "X-Tenant-Id": "TENANT_ID",
+    },
+)
+
+print(response.json())
+```
+
+</CodeGroup>
+
+### Example response
+
+```json
+[
+  {
+    "id": 2,
+    "name": "Caja chica - Oficina Santo Domingo",
+    "accountCode": "1-1-01-002",
+    "vendorName": "María Fernández",
+    "currency": {
+      "id": "DOP",
+      "name": "Peso Dominicano"
+    },
+    "funds": 25000.00,
+    "actualBalance": 8730.50,
+    "isActive": true
+  }
+]
+```
+
+### Response fields
+
+<ResponseField name="id" type="integer">
+  Identificador único de la caja chica.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Nombre de la caja chica.
+</ResponseField>
+
+<ResponseField name="accountCode" type="string">
+  Código de la cuenta contable de la caja chica.
+</ResponseField>
+
+<ResponseField name="vendorName" type="string">
+  Nombre del proveedor asignado a la caja chica.
+</ResponseField>
+
+<ResponseField name="currency" type="object">
+  Moneda de la caja chica.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="string">
+      Código de la moneda.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la moneda.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="funds" type="decimal">
+  Fondo asignado a la caja chica.
+</ResponseField>
+
+<ResponseField name="actualBalance" type="decimal">
+  Balance disponible actual de la caja chica.
+</ResponseField>
+
+<ResponseField name="isActive" type="boolean">
+  Indica si la caja chica está activa.
+</ResponseField>
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PettyCash.Read` requerido.
+</ResponseField>

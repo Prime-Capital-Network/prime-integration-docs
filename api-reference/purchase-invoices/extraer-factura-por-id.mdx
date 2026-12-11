@@ -115,16 +115,16 @@ print(response.json())
     "id": 5321,
     "transactionNumber": 100543,
     "category": {
-      "id": 0,
-      "name": "string"
+      "id": "Additional",
+      "name": "Adicionales"
     },
     "movementType": {
-      "id": 0,
-      "name": "string"
+      "id": "Import",
+      "name": "Importación"
     },
     "transportType": {
-      "id": 0,
-      "name": "string"
+      "id": "Air",
+      "name": "Aéreo"
     },
     "bl": "string",
     "customer": {
@@ -161,12 +161,12 @@ print(response.json())
     },
     "date": "2026-07-01T00:00:00Z",
     "processStatus": {
-      "id": 0,
-      "name": "string"
+      "id": "New",
+      "name": "Nuevo"
     },
     "legalStatus": {
-      "id": 0,
-      "name": "string"
+      "id": "InProcess",
+      "name": "En Proceso"
     },
     "trackId": "string",
     "stampURL": "string",
@@ -225,8 +225,8 @@ print(response.json())
   },
   "isGeneratedFromPettyCash": false,
   "status": {
-    "id": 0,
-    "name": "string"
+    "id": "New",
+    "name": "Nuevo"
   },
   "insertedBy": "string",
   "insertedDate": "2026-07-01T08:00:00.000Z",
@@ -387,7 +387,7 @@ print(response.json())
       Categoría de la operación logística.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
+        <ResponseField name="id" type="string">
           Identificador de la categoría.
             
           Valores posibles:
@@ -407,8 +407,8 @@ print(response.json())
       Tipo de movimiento del house asociado. Solo presente si `category.id` es `Shipment`.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del tipo de movimiento.
+        <ResponseField name="id" type="string">
+          Identificador del tipo de movimiento. Valores posibles: `Import`, `Export`, `Transshipment`, `Crosstrade`, `Transit`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -421,8 +421,8 @@ print(response.json())
       Tipo de transporte del house asociado. Solo presente si `category.id` es `Shipment`.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del tipo de transporte.
+        <ResponseField name="id" type="string">
+          Identificador del tipo de transporte. Valores posibles: `Air`, `Sea`, `Ground`, `Rail`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -555,8 +555,8 @@ print(response.json())
       Estatus del proceso de envío del e-CF.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del estatus del proceso.
+        <ResponseField name="id" type="string">
+          Identificador del estatus del proceso. Valores posibles: `Registered`, `ToSend`, `Failed`, `WaitingResponse`, `ToNotify`, `Finished`, `Review`, `New`, `Retrying`, `MaxRetriesReached`, `MonthlyLimitReached`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -569,8 +569,8 @@ print(response.json())
       Estatus legal del e-CF.
 
       <Expandable title="propiedades">
-        <ResponseField name="id" type="integer">
-          Identificador del estatus legal.
+        <ResponseField name="id" type="string">
+          Identificador del estatus legal. Valores posibles: `Rejected`, `Accepted`, `AcceptedWithObservations`, `InProcess`.
         </ResponseField>
 
         <ResponseField name="name" type="string">
@@ -785,8 +785,8 @@ print(response.json())
   Estatus del comprobante contable de la factura.
 
   <Expandable title="propiedades">
-    <ResponseField name="id" type="integer">
-      Identificador del estatus.
+    <ResponseField name="id" type="string">
+      Identificador del estatus. Valores posibles: `New`, `Posted`, `Cancelled`, `Deleted`.
     </ResponseField>
 
     <ResponseField name="name" type="string">
