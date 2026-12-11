@@ -45,13 +45,16 @@ curl --request GET \
 ```
 
 ```javascript JavaScript
-const response = await fetch("https://api.primenetcloud.com/v1/vendor-payments/3120?include=Payments&include=Adjustments", {
-  method: "GET",
-  headers: {
-    "X-Api-Key": "YOUR_API_KEY",
-    "X-Tenant-Id": "TENANT_ID",
-  },
-});
+const response = await fetch(
+  "https://api.primenetcloud.com/v1/vendor-payments/3120?include=Payments&include=Adjustments",
+  {
+    method: "GET",
+    headers: {
+      "X-Api-Key": "YOUR_API_KEY",
+      "X-Tenant-Id": "TENANT_ID",
+    },
+  }
+);
 
 const data = await response.json();
 console.log(data);
@@ -484,10 +487,10 @@ import Accounts from './snippets/list-accounts.mdx'
 
 ### Errores
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Read` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Read` requerido.
 </ResponseField>

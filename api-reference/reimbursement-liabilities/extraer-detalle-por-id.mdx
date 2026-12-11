@@ -67,6 +67,41 @@ print(response.json())
 
 </CodeGroup>
 
+### Example response
+
+```json
+{
+  "id": 1,
+  "charge": {
+    "id": 5,
+    "name": "Ocean Freight",
+    "fastCode": "OFR",
+    "isDescriptionFixed": false
+  },
+  "description": "Flete marítimo principal",
+  "quantity": 1.00,
+  "price": 1500.00,
+  "totalAmount": 1500.00,
+  "operation": {
+    "id": 5321,
+    "category": "Shipment",
+    "transactionNumber": 10245
+  },
+  "department": {
+    "id": 3,
+    "name": "Logistics"
+  },
+  "costCenter": {
+    "id": 5,
+    "name": "Operations"
+  },
+  "project": null,
+  "estimate": {
+    "id": 450
+  }
+}
+```
+
 ### Response fields
 
 <ResponseField name="id" type="integer">
@@ -161,40 +196,3 @@ print(response.json())
     </ResponseField>
   </Expandable>
 </ResponseField>
-
-<RequestExample>
-
-```json Ejemplo de Respuesta
-{
-  "id": 1,
-  "charge": {
-    "id": 5,
-    "name": "Ocean Freight",
-    "fastCode": "OFR",
-    "isDescriptionFixed": false
-  },
-  "description": "Flete marítimo principal",
-  "quantity": 1.00,
-  "price": 1500.00,
-  "totalAmount": 1500.00,
-  "operation": {
-    "id": 5321,
-    "category": "Shipment",
-    "transactionNumber": 10245
-  },
-  "department": {
-    "id": 3,
-    "name": "Logistics"
-  },
-  "costCenter": {
-    "id": 5,
-    "name": "Operations"
-  },
-  "project": null,
-  "estimate": {
-    "id": 450
-  }
-}
-```
-
-</RequestExample>

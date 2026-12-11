@@ -1,5 +1,6 @@
 ---
 title: "Actualizar"
+sidebarTitle: "Actualizar"
 api: "PUT /vendor-payments/{id}"
 ---
 
@@ -55,7 +56,7 @@ Los documentos pagados y los ajustes se modifican con sus propios endpoints: [pa
 </ParamField>
 
 <ParamField body="bankAccountId" type="integer" required>
-  Identificador de la cuenta bancaria.
+  Identificador de la cuenta bancaria (ver [Listar cuentas bancarias](/api-reference/bank-accounts/listar-cuentas-bancarias)).
 
   - No puede cambiarse si el pago ya tiene documentos aplicados, ni si el número de documento se generó automáticamente.
 </ParamField>
@@ -203,12 +204,12 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
   - Algún campo no cumple sus reglas.
 </ResponseField>
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Write` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Write` requerido.
 </ResponseField>
 
 <RequestExample>

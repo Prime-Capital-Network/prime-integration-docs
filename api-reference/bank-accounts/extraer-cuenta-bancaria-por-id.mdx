@@ -176,7 +176,7 @@ print(response.json())
 </ResponseField>
 
 <ResponseField name="type" type="object">
-  Tipo de cuenta. Determina el tipo de pago que acepta: las cuentas corrientes y de ahorro aceptan `BankTransfer` o `Check`; las tarjetas de crédito, solo `CreditCard`.
+  Tipo de cuenta.
 
   <Expandable title="propiedades">
     <ResponseField name="id" type="string">
@@ -222,7 +222,7 @@ print(response.json())
 </ResponseField>
 
 <ResponseField name="currency" type="object">
-  Moneda de la cuenta. Es la moneda de los pagos que salen de ella.
+  Moneda de la cuenta.
 
   <Expandable title="propiedades">
     <ResponseField name="id" type="string">
@@ -360,7 +360,7 @@ print(response.json())
 </ResponseField>
 
 <ResponseField name="isActive" type="boolean">
-  Indica si la cuenta bancaria está activa. Solo las cuentas activas pueden usarse en pagos nuevos.
+  Indica si la cuenta bancaria está activa.
 </ResponseField>
 
 <ResponseField name="checkbooks" type="array">

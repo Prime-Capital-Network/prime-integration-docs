@@ -67,6 +67,96 @@ print(response.json())
 
 </CodeGroup>
 
+### Example response
+
+```json
+{
+  "id": 1,
+  "itemType": {
+    "id": "Charge",
+    "name": "Cargo"
+  },
+  "item": {
+    "id": 5,
+    "name": "Ocean Freight",
+    "fastCode": "OFR",
+    "isDescriptionFixed": false,
+    "hasFixedTax": true,
+    "isTransparent": false,
+    "isTransparentProcessed": false,
+    "type": {
+      "id": 2,
+      "name": "Freight"
+    }
+  },
+  "taxPercent": 18.00,
+  "acquiredWarranty": null,
+  "description": "Flete marítimo principal",
+  "calculationType": {
+    "id": "BLS",
+    "name": "Bill of Lading"
+  },
+  "quantity": 1.00,
+  "productPackaging": {
+    "id": 10,
+    "name": "Container"
+  },
+  "packagingQuantity": 1.00,
+  "unitReceived": null,
+  "price": 1500.00,
+  "discount": 0.00,
+  "subTotalAmount": 1500.00,
+  "taxAmount": 270.00,
+  "totalAmount": 1770.00,
+  "goodServiceApplicability": {
+    "id": "Goods",
+    "name": "Bienes"
+  },
+  "operation": {
+    "id": 5321,
+    "category": "Shipment",
+    "transactionNumber": 10245
+  },
+  "department": {
+    "id": 3,
+    "name": "Logistics"
+  },
+  "costCenter": {
+    "id": 5,
+    "name": "Operations"
+  },
+  "project": null,
+  "location": {
+    "id": 12,
+    "code": "A-01-03",
+    "storeroom": {
+      "id": 3,
+      "name": "Almacén Principal"
+    }
+  },
+  "useDepartment": {
+    "id": "Optional",
+    "name": "Opcional"
+  },
+  "useCostCenter": {
+    "id": "Required",
+    "name": "Requerido"
+  },
+  "useProject": {
+    "id": "Hidden",
+    "name": "Oculto"
+  },
+  "estimate": {
+    "id": 450
+  },
+  "totalToPay": 1770.00,
+  "insertedBy": "jdoe",
+  "insertedDate": "2026-07-13T10:00:00Z",
+  "updatedBy": "mlopez",
+  "updatedDate": "2026-07-13T11:30:00Z"
+}
+```
+
 ### Response fields
 
 <ResponseField name="id" type="integer">
@@ -345,95 +435,3 @@ print(response.json())
 <ResponseField name="updatedDate" type="string">
   Fecha de la última actualización en formato ISO 8601.
 </ResponseField>
-
-<RequestExample>
-
-```json Ejemplo de Respuesta
-{
-  "id": 1,
-  "itemType": {
-    "id": "Charge",
-    "name": "Cargo"
-  },
-  "item": {
-    "id": 5,
-    "name": "Ocean Freight",
-    "fastCode": "OFR",
-    "isDescriptionFixed": false,
-    "hasFixedTax": true,
-    "isTransparent": false,
-    "isTransparentProcessed": false,
-    "type": {
-      "id": 2,
-      "name": "Freight"
-    }
-  },
-  "taxPercent": 18.00,
-  "acquiredWarranty": null,
-  "description": "Flete marítimo principal",
-  "calculationType": {
-    "id": "BLS",
-    "name": "Bill of Lading"
-  },
-  "quantity": 1.00,
-  "productPackaging": {
-    "id": 10,
-    "name": "Container"
-  },
-  "packagingQuantity": 1.00,
-  "unitReceived": null,
-  "price": 1500.00,
-  "discount": 0.00,
-  "subTotalAmount": 1500.00,
-  "taxAmount": 270.00,
-  "totalAmount": 1770.00,
-  "goodServiceApplicability": {
-    "id": "Goods",
-    "name": "Bienes"
-  },
-  "operation": {
-    "id": 5321,
-    "category": "Shipment",
-    "transactionNumber": 10245
-  },
-  "department": {
-    "id": 3,
-    "name": "Logistics"
-  },
-  "costCenter": {
-    "id": 5,
-    "name": "Operations"
-  },
-  "project": null,
-  "location": {
-    "id": 12,
-    "code": "A-01-03",
-    "storeroom": {
-      "id": 3,
-      "name": "Almacén Principal"
-    }
-  },
-  "useDepartment": {
-    "id": "Optional",
-    "name": "Opcional"
-  },
-  "useCostCenter": {
-    "id": "Required",
-    "name": "Requerido"
-  },
-  "useProject": {
-    "id": "Hidden",
-    "name": "Oculto"
-  },
-  "estimate": {
-    "id": 450
-  },
-  "totalToPay": 1770.00,
-  "insertedBy": "jdoe",
-  "insertedDate": "2026-07-13T10:00:00Z",
-  "updatedBy": "mlopez",
-  "updatedDate": "2026-07-13T11:30:00Z"
-}
-```
-
-</RequestExample>

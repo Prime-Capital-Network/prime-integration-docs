@@ -5,7 +5,7 @@ description: "Permite extraer una cuenta contable en específico mediante REST A
 api: "GET /chart-of-accounts/{id}"
 ---
 
-Obtén una cuenta contable por ID en la empresa. Incluye qué dimensiones exige la cuenta en las líneas de asiento.
+Obtén una cuenta contable por ID en la empresa.
 
 <Note>
   Este endpoint requiere el scope **`ChartOfAccounts.Read`**.
@@ -155,7 +155,7 @@ print(response.json())
 </ResponseField>
 
 <ResponseField name="isInputAllowed" type="boolean">
-  Indica si la cuenta acepta entradas. Solo las cuentas que aceptan entradas pueden usarse en asientos.
+  Indica si la cuenta acepta entradas.
 </ResponseField>
 
 <ResponseField name="useDepartment" type="object">

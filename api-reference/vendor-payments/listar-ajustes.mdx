@@ -1,6 +1,5 @@
 ---
 title: "Listar Ajustes"
-sidebarTitle: "Listar ajustes"
 api: "GET /vendor-payments/{id}/adjustments"
 ---
 
@@ -94,10 +93,10 @@ import Adjustments from './snippets/list-adjustments.mdx'
 
 ### Errores
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Read` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Read` requerido.
 </ResponseField>

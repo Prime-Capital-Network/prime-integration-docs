@@ -1,6 +1,5 @@
 ---
 title: "Obtener Ajuste por ID"
-sidebarTitle: "Obtener ajuste"
 api: "GET /vendor-payments/{id}/adjustments/{adjustmentId}"
 ---
 
@@ -143,10 +142,10 @@ print(response.json())
 
 ### Errores
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Read` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado, o el `adjustmentId` no pertenece a él.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Read` requerido.
 </ResponseField>

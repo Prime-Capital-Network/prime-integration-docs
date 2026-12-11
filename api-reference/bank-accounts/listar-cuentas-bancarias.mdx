@@ -5,7 +5,7 @@ description: "Permite listar las cuentas bancarias mediante REST API"
 api: "GET /bank-accounts"
 ---
 
-Obtén una lista paginada de las cuentas bancarias de la empresa. Usa su `id` como `bankAccountId` al [crear un pago a proveedor](/api-reference/vendor-payments/crear-pagos).
+Obtén una lista paginada de las cuentas bancarias de la empresa.
 
 <Note>
   Este endpoint requiere el scope **`BankAccounts.Read`**.
@@ -68,8 +68,6 @@ Obtén una lista paginada de las cuentas bancarias de la empresa. Usa su `id` co
 <ParamField query="IsActive" type="BooleanSearchFilter">
   Filtra por el estado activo de la cuenta.
 </ParamField>
-
-Consulta [Filtros avanzados](/api-reference/filtros-avanzados) para la sintaxis de cada tipo de filtro.
 
 ### Example request
 
@@ -237,7 +235,7 @@ print(response.json())
     </ResponseField>
 
     <ResponseField name="currency" type="object">
-      Moneda de la cuenta. Es la moneda de los pagos que salen de ella.
+      Moneda de la cuenta.
 
       <Expandable title="propiedades">
         <ResponseField name="id" type="string">

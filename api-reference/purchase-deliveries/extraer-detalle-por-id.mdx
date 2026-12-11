@@ -67,6 +67,37 @@ print(response.json())
 
 </CodeGroup>
 
+### Example response
+
+```json
+{
+  "id": 1,
+  "product": {
+    "id": 88,
+    "name": "Cemento Gris 42.5kg"
+  },
+  "quantity": 50.0000,
+  "observations": "Entrega parcial para el proyecto Los Almendros",
+  "purchaseRequestDetail": {
+    "id": 34,
+    "quantity": 100.0000,
+    "handedOver": 50.0000
+  },
+  "vehicle": {
+    "id": 12,
+    "description": "Camión Freightliner M2 - Placa L123456"
+  },
+  "location": {
+    "id": 12,
+    "code": "A-01-03"
+  },
+  "insertedBy": "jdoe",
+  "insertedDate": "2026-07-15T09:30:00Z",
+  "updatedBy": null,
+  "updatedDate": null
+}
+```
+
 ### Response fields
 
 <ResponseField name="id" type="integer">
@@ -166,36 +197,3 @@ print(response.json())
     </ResponseField>
   </Expandable>
 </ResponseField>
-
-<RequestExample>
-
-```json Ejemplo de Respuesta
-{
-  "id": 1,
-  "product": {
-    "id": 88,
-    "name": "Cemento Gris 42.5kg"
-  },
-  "quantity": 50.0000,
-  "observations": "Entrega parcial para el proyecto Los Almendros",
-  "purchaseRequestDetail": {
-    "id": 34,
-    "quantity": 100.0000,
-    "handedOver": 50.0000
-  },
-  "vehicle": {
-    "id": 12,
-    "description": "Camión Freightliner M2 - Placa L123456"
-  },
-  "location": {
-    "id": 12,
-    "code": "A-01-03"
-  },
-  "insertedBy": "jdoe",
-  "insertedDate": "2026-07-15T09:30:00Z",
-  "updatedBy": null,
-  "updatedDate": null
-}
-```
-
-</RequestExample>

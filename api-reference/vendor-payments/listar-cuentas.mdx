@@ -1,10 +1,9 @@
 ---
 title: "Listar Cuentas"
-sidebarTitle: "Listar cuentas"
 api: "GET /vendor-payments/{id}/accounts"
 ---
 
-Obtén la distribución contable de un pago a proveedor: las cuentas que PrimeERP genera automáticamente y las manuales. Disponible para cualquier tipo de beneficiario.
+Obtén las cuentas del asiento contable de un pago a proveedor.
 
 <Note>
   Este endpoint requiere el scope **`VendorPayments.Read`**.
@@ -116,10 +115,10 @@ import AccountFields from './snippets/list-accounts.mdx'
 
 ### Errores
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Read` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Read` requerido.
 </ResponseField>

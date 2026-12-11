@@ -1,10 +1,9 @@
 ---
 title: "Actualizar Ajuste"
-sidebarTitle: "Actualizar ajuste"
 api: "PUT /vendor-payments/{id}/adjustments/{adjustmentId}"
 ---
 
-Actualiza un ajuste de un pago a proveedor. PrimeERP recalcula el asiento contable del pago.
+Actualiza un ajuste de un pago a proveedor.
 
 <Note>
   Este endpoint requiere el scope **`VendorPayments.Write`**.
@@ -95,12 +94,12 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
   La solicitud será rechazada si el pago a proveedor está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica, o si la cuenta de ajuste no existe o no está habilitada para pagos.
 </ResponseField>
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Write` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado, o el `adjustmentId` no pertenece a él.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Write` requerido.
 </ResponseField>
 
 <RequestExample>

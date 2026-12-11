@@ -1,6 +1,5 @@
 ---
 title: "Actualizar Pago Aplicado"
-sidebarTitle: "Actualizar pago aplicado"
 api: "PUT /vendor-payments/{id}/payments/{paymentId}"
 ---
 
@@ -101,12 +100,12 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
   La solicitud será rechazada si el pago a proveedor está posteado (campo `status` como `Posted`) o conciliado, o si el monto no cumple sus reglas.
 </ResponseField>
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Write` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado, o el `paymentId` no pertenece a él.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Write` requerido.
 </ResponseField>
 
 <RequestExample>

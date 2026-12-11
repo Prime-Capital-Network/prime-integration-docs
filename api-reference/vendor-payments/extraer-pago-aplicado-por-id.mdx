@@ -1,6 +1,5 @@
 ---
 title: "Obtener Pago Aplicado por ID"
-sidebarTitle: "Obtener pago aplicado"
 api: "GET /vendor-payments/{id}/payments/{paymentId}"
 ---
 
@@ -166,10 +165,10 @@ print(response.json())
 
 ### Errores
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Read` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado, o el `paymentId` no pertenece a él.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Read` requerido.
 </ResponseField>

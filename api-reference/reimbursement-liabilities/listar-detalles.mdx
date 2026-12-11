@@ -63,6 +63,56 @@ print(response.json())
 
 </CodeGroup>
 
+### Example response
+
+```json
+[
+  {
+    "id": 1,
+    "charge": {
+      "id": 5,
+      "name": "Ocean Freight",
+      "fastCode": "OFR"
+    },
+    "description": "Flete marítimo principal",
+    "quantity": 1.00,
+    "price": 1500.00,
+    "totalAmount": 1500.00,
+    "operation": {
+      "id": 5321,
+      "transactionNumber": 10245,
+      "category": "Shipment",
+      "movementType": {
+        "id": "Import",
+        "name": "Importación"
+      },
+      "transportType": {
+        "id": "Sea",
+        "name": "Marítimo"
+      },
+      "bl": "MEDU12345678",
+      "customer": {
+        "name": "Acme Corp"
+      },
+      "master": {
+        "id": 890,
+        "transactionNumber": 5050
+      }
+    },
+    "department": {
+      "name": "Logistics"
+    },
+    "costCenter": {
+      "name": "Operations"
+    },
+    "project": null,
+    "estimate": {
+      "id": 450
+    }
+  }
+]
+```
+
 ### Response fields
 
 <ResponseField name="id" type="integer">
@@ -221,55 +271,3 @@ print(response.json())
     </ResponseField>
   </Expandable>
 </ResponseField>
-
-<RequestExample>
-
-```json Ejemplo de Respuesta
-[
-  {
-    "id": 1,
-    "charge": {
-      "id": 5,
-      "name": "Ocean Freight",
-      "fastCode": "OFR"
-    },
-    "description": "Flete marítimo principal",
-    "quantity": 1.00,
-    "price": 1500.00,
-    "totalAmount": 1500.00,
-    "operation": {
-      "id": 5321,
-      "transactionNumber": 10245,
-      "category": "Shipment",
-      "movementType": {
-        "id": 2,
-        "name": "Import"
-      },
-      "transportType": {
-        "id": 1,
-        "name": "Ocean"
-      },
-      "bl": "MEDU12345678",
-      "customer": {
-        "name": "Acme Corp"
-      },
-      "master": {
-        "id": 890,
-        "transactionNumber": 5050
-      }
-    },
-    "department": {
-      "name": "Logistics"
-    },
-    "costCenter": {
-      "name": "Operations"
-    },
-    "project": null,
-    "estimate": {
-      "id": 450
-    }
-  }
-]
-```
-
-</RequestExample>

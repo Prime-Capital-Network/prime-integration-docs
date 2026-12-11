@@ -9,10 +9,6 @@ Crea un pago a proveedor en estatus `New`. En el mismo request se pueden aplicar
   Este endpoint requiere el scope **`VendorPayments.Write`**.
 </Note>
 
-<Info>
-  PrimeERP genera el asiento contable del pago: el crédito a la cuenta bancaria, el débito a la cuenta del beneficiario y, cuando aplica, las diferencias cambiarias y los ajustes. Las cuentas manuales (`accounts`) solo se aceptan cuando `beneficiaryType` es `ChartOfAccount`; en los demás casos se ignoran.
-</Info>
-
 ### Headers
 
 <ParamField header="X-Tenant-Id" type="string" required>

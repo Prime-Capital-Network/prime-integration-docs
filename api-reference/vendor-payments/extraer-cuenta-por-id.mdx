@@ -1,6 +1,5 @@
 ---
-title: "Obtener Cuenta Por ID"
-sidebarTitle: "Obtener cuenta"
+title: "Obtener Cuenta por ID"
 api: "GET /vendor-payments/{id}/accounts/{accountId}"
 ---
 
@@ -138,10 +137,10 @@ import AccountFields from './snippets/list-accounts.mdx'
 
 ### Errores
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Read` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado, o el `accountId` no pertenece a él.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Read` requerido.
 </ResponseField>

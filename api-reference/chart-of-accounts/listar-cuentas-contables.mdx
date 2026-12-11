@@ -5,7 +5,7 @@ description: "Permite listar las cuentas contables mediante REST API"
 api: "GET /chart-of-accounts"
 ---
 
-Obtén el catálogo de cuentas contables de la empresa. Usa su `id` como `chartOfAccountId` al [agregar una cuenta a un pago a proveedor](/api-reference/vendor-payments/crear-cuenta).
+Obtén el catálogo de cuentas contables de la empresa.
 
 <Note>
   Este endpoint requiere el scope **`ChartOfAccounts.Read`**.
@@ -141,7 +141,7 @@ print(response.json())
     </ResponseField>
 
     <ResponseField name="isInputAllowed" type="boolean">
-      Indica si la cuenta acepta entradas. Solo las cuentas que aceptan entradas pueden usarse en asientos.
+      Indica si la cuenta acepta entradas.
     </ResponseField>
 
     <ResponseField name="isMasterAccount" type="boolean">

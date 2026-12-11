@@ -63,6 +63,39 @@ print(response.json())
 
 </CodeGroup>
 
+### Example response
+
+```json
+[
+  {
+    "id": 1,
+    "product": {
+      "id": 88,
+      "name": "Cemento Gris 42.5kg",
+      "category": {
+        "name": "Materiales de Construcción"
+      }
+    },
+    "quantity": 800,
+    "productPackaging": {
+      "id": 10,
+      "name": "Paleta"
+    },
+    "purchaseOrderDetail": {
+      "id": 34,
+      "quantity": 1000,
+      "unitReceived": 800,
+      "packagingQuantity": 25,
+      "pendingUnits": 200
+    },
+    "location": {
+      "id": 12,
+      "code": "A-01-03"
+    }
+  }
+]
+```
+
 ### Response fields
 
 <ResponseField name="id" type="integer">
@@ -150,38 +183,3 @@ print(response.json())
     </ResponseField>
   </Expandable>
 </ResponseField>
-
-<RequestExample>
-
-```json Ejemplo de Respuesta
-[
-  {
-    "id": 1,
-    "product": {
-      "id": 88,
-      "name": "Cemento Gris 42.5kg",
-      "category": {
-        "name": "Materiales de Construcción"
-      }
-    },
-    "quantity": 800,
-    "productPackaging": {
-      "id": 10,
-      "name": "Paleta"
-    },
-    "purchaseOrderDetail": {
-      "id": 34,
-      "quantity": 1000,
-      "unitReceived": 800,
-      "packagingQuantity": 25,
-      "pendingUnits": 200
-    },
-    "location": {
-      "id": 12,
-      "code": "A-01-03"
-    }
-  }
-]
-```
-
-</RequestExample>

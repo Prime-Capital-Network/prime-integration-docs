@@ -1,6 +1,5 @@
 ---
 title: "Listar Pagos Aplicados"
-sidebarTitle: "Listar pagos aplicados"
 api: "GET /vendor-payments/{id}/payments"
 ---
 
@@ -100,10 +99,10 @@ import AppliedPayments from './snippets/list-applied-payments.mdx'
 
 ### Errores
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Read` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Read` requerido.
 </ResponseField>

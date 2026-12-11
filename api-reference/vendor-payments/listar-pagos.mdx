@@ -132,20 +132,16 @@ curl --request GET \
 ```
 
 ```javascript JavaScript
-const params = new URLSearchParams({
-  start: "2026-12-01",
-  end: "2026-12-31",
-  Criteria: "Posted",
-  take: "50",
-});
-
-const response = await fetch(`https://api.primenetcloud.com/v1/vendor-payments?${params}`, {
-  method: "GET",
-  headers: {
-    "X-Api-Key": "YOUR_API_KEY",
-    "X-Tenant-Id": "TENANT_ID",
-  },
-});
+const response = await fetch(
+  "https://api.primenetcloud.com/v1/vendor-payments?start=2026-12-01&end=2026-12-31&Criteria=Posted&take=50",
+  {
+    method: "GET",
+    headers: {
+      "X-Api-Key": "YOUR_API_KEY",
+      "X-Tenant-Id": "TENANT_ID",
+    },
+  }
+);
 
 const data = await response.json();
 console.log(data);

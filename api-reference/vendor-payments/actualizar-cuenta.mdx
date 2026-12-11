@@ -1,6 +1,5 @@
 ---
 title: "Actualizar Cuenta"
-sidebarTitle: "Actualizar cuenta"
 api: "PUT /vendor-payments/{id}/accounts/{accountId}"
 ---
 
@@ -14,7 +13,7 @@ Actualiza una cuenta del asiento contable de un pago a proveedor.
 </Note>
 
 <Info>
-  Las integraciones solo pueden gestionar las cuentas de los pagos con `beneficiaryType` `ChartOfAccount`. En los demás pagos, PrimeERP genera todas las cuentas y este endpoint responde `400 Bad Request`; para consultarlas, usa [Listar cuentas](/api-reference/vendor-payments/listar-cuentas).
+  Solo disponible para pagos con `beneficiaryType` `ChartOfAccount`. Para consultar las cuentas de cualquier pago, usa [Listar cuentas](/api-reference/vendor-payments/listar-cuentas).
 </Info>
 
 ### Headers
@@ -108,12 +107,12 @@ Retorna `204 No Content` si la cuenta se actualizó correctamente.
   La solicitud será rechazada si el pago no tiene `beneficiaryType` `ChartOfAccount`, si está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica, si la cuenta contable no existe o no permite entradas, si una dimensión no existe o no es del tipo indicado, o si se envían débito y crédito a la vez.
 </ResponseField>
 
-<ResponseField name="403 Forbidden">
-  El API Key no tiene el scope `VendorPayments.Write` requerido.
-</ResponseField>
-
 <ResponseField name="404 Not Found">
   No existe ningún pago a proveedor con el `id` especificado, o el `accountId` no pertenece a él.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `VendorPayments.Write` requerido.
 </ResponseField>
 
 <RequestExample>

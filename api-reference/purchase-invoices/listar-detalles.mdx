@@ -63,21 +63,15 @@ print(response.json())
 
 </CodeGroup>
 
-### Response fields
+### Example response
 
-import ListFields from './snippets/list-purchase-invoide-details.mdx'
-
-<ListFields />
-
-<RequestExample>
-
-```json Ejemplo de Respuesta
+```json
 [
   {
     "id": 1,
     "itemType": {
-      "id": 1,
-      "name": "Charge"
+      "id": "Charge",
+      "name": "Cargo"
     },
     "item": {
       "id": 5,
@@ -107,12 +101,12 @@ import ListFields from './snippets/list-purchase-invoide-details.mdx'
       "transactionNumber": 10245,
       "category": "Shipment",
       "movementType": {
-        "id": 2,
-        "name": "Import"
+        "id": "Import",
+        "name": "Importación"
       },
       "transportType": {
-        "id": 1,
-        "name": "Ocean"
+        "id": "Sea",
+        "name": "Marítimo"
       },
       "bl": "MEDU12345678",
       "customer": {
@@ -145,4 +139,8 @@ import ListFields from './snippets/list-purchase-invoide-details.mdx'
 ]
 ```
 
-</RequestExample>
+### Response fields
+
+import ListFields from './snippets/list-purchase-invoide-details.mdx'
+
+<ListFields />

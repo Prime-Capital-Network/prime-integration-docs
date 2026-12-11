@@ -1,17 +1,16 @@
 ---
 title: "Crear Cuenta"
-sidebarTitle: "Crear cuenta"
 api: "POST /vendor-payments/{id}/accounts"
 ---
 
-Agrega una cuenta manual al asiento contable de un pago a proveedor. Las cuentas manuales registran la contrapartida de los pagos directos a cuentas contables; el pago solo puede postearse cuando el asiento está balanceado.
+Agrega una cuenta manual al asiento contable de un pago a proveedor.
 
 <Note>
   Este endpoint requiere el scope **`VendorPayments.Write`**.
 </Note>
 
 <Info>
-  Las integraciones solo pueden gestionar las cuentas de los pagos con `beneficiaryType` `ChartOfAccount`. En los demás pagos, PrimeERP genera todas las cuentas y este endpoint responde `400 Bad Request`; para consultarlas, usa [Listar cuentas](/api-reference/vendor-payments/listar-cuentas).
+  Solo disponible para pagos con `beneficiaryType` `ChartOfAccount`. Para consultar las cuentas de cualquier pago, usa [Listar cuentas](/api-reference/vendor-payments/listar-cuentas).
 </Info>
 
 ### Headers
