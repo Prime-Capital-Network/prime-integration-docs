@@ -1,5 +1,7 @@
 ---
 title: "Obtener Detalle por ID"
+sidebarTitle: "Obtener Detalle por ID"
+description: "Obtén un detalle específico asociado a una orden de compra."
 api: "GET /purchase-orders/{id}/details/{detailId}"
 ---
 
@@ -435,4 +437,14 @@ print(response.json())
 
 <ResponseField name="updatedDate" type="string">
   Fecha de la última actualización en formato ISO 8601. `null` si no ha sido actualizado.
+</ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ninguna orden de compra con el `id` especificado, o el `detailId` no pertenece a la orden.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PurchaseOrders.Read` requerido.
 </ResponseField>

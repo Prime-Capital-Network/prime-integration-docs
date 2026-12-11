@@ -1,5 +1,7 @@
 ---
 title: "Listar Detalles"
+sidebarTitle: "Listar Detalles"
+description: "Obtén la lista de todos los detalles asociados a una entrega de compra específica."
 api: "GET /purchase-deliveries/{id}/details"
 ---
 
@@ -195,4 +197,14 @@ print(response.json())
       Código de la localización.
     </ResponseField>
   </Expandable>
+</ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ninguna entrega de compra con el `id` especificado en la URL.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PurchaseDeliveries.Read` requerido.
 </ResponseField>

@@ -177,3 +177,9 @@ print(response.json())
 <ResponseField name="updatedDate" type="datetime">
   Fecha y hora de la última actualización del representante. `null` si no ha sido actualizado.
 </ResponseField>
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `BusinessRepresentatives.Read` requerido.
+</ResponseField>

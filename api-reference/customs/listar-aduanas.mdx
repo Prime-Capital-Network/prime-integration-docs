@@ -1,5 +1,7 @@
 ---
 title: "Listar"
+sidebarTitle: "Listar"
+description: "Obtén una lista paginada de despachos aduanales en la empresa."
 api: "GET /customs"
 ---
 
@@ -459,4 +461,10 @@ print(response.json())
       Fecha y hora de la última actualización del despacho. `null` si no ha sido actualizado.
     </ResponseField>
   </Expandable>
+</ResponseField>
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `Customs.Read` requerido.
 </ResponseField>

@@ -1201,3 +1201,13 @@ print(response.json())
 <ResponseField name="containers" type="object[]">
   Contenedores asociados al house. Solo se incluye si se envía `include=Containers`; de lo contrario retorna un array vacío.
 </ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ningún house con el `id` especificado en la URL.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `Houses.Read` requerido.
+</ResponseField>

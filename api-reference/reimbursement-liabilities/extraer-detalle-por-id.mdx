@@ -1,5 +1,7 @@
 ---
 title: "Obtener Detalle por ID"
+sidebarTitle: "Obtener Detalle por ID"
+description: "Obtén un detalle específico asociado a un reembolso."
 api: "GET /reimbursement-liabilities/{id}/details/{detailId}"
 ---
 
@@ -195,4 +197,14 @@ print(response.json())
       Identificador del estimado.
     </ResponseField>
   </Expandable>
+</ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ningún reembolso con el `id` especificado, o el `detailId` no pertenece al reembolso.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `ReimbursementLiabilities.Read` requerido.
 </ResponseField>

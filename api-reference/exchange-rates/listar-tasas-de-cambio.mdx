@@ -107,3 +107,9 @@ print(response.json())
 <ResponseField name="rate" type="decimal">
   Tasa de cambio entre la moneda base (`BaseId`) y la moneda convertida (`ConvertId`) en la fecha indicada.
 </ResponseField>
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `ExchangeRates.Read` requerido.
+</ResponseField>

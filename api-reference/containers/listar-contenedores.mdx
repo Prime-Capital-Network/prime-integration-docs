@@ -1,5 +1,7 @@
 ---
 title: "Listar"
+sidebarTitle: "Listar"
+description: "Obtén una lista paginada de containers en la empresa."
 api: "GET /containers"
 ---
 
@@ -379,4 +381,10 @@ print(response.json())
       Fecha y hora de la última actualización del contenedor. `null` si no ha sido actualizado.
     </ResponseField>
   </Expandable>
+</ResponseField>
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `Containers.Read` requerido.
 </ResponseField>

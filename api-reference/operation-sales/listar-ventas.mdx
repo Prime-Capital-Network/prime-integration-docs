@@ -1,5 +1,7 @@
 ---
 title: "Listar"
+sidebarTitle: "Listar"
+description: "Obtén la lista de estimados de venta (operation sales) asociados a una operación logística específica en la empresa."
 api: "GET /operation-sales"
 ---
 
@@ -341,4 +343,10 @@ print(response.json())
       Nombre traducido de la opción de uso.
     </ResponseField>
   </Expandable>
+</ResponseField>
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `OperationSales.Read` requerido.
 </ResponseField>

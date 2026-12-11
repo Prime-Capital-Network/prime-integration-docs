@@ -494,3 +494,13 @@ import ListFields from './snippets/list-reimbursement-details.mdx'
 <ResponseField name="accounts" type="array">
   Distribución contable adicional del reembolso.
 </ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ningún reembolso con el `id` especificado en la URL.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `ReimbursementLiabilities.Read` requerido.
+</ResponseField>

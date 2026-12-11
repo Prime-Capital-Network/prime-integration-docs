@@ -1,5 +1,7 @@
 ---
 title: "Listar"
+sidebarTitle: "Listar"
+description: "Obtén una lista paginada de entregas de compra en la empresa."
 api: "GET /purchase-deliveries"
 ---
 
@@ -222,4 +224,10 @@ print(response.json())
       Referencia libre de la entrega. `null` si no se especificó.
     </ResponseField>
   </Expandable>
+</ResponseField>
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PurchaseDeliveries.Read` requerido.
 </ResponseField>

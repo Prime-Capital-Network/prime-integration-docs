@@ -469,3 +469,13 @@ import ListFields from './snippets/list-purchase-order-details.mdx'
     <ListFields />
   </Expandable>
 </ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ninguna orden de compra con el `id` especificado en la URL.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PurchaseOrders.Read` requerido.
+</ResponseField>

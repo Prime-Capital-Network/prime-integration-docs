@@ -1,5 +1,7 @@
 ---
 title: "Obtener Configuración"
+sidebarTitle: "Obtener Configuración"
+description: "Obtiene la configuración de cuentas por pagar de la empresa."
 api: "GET /account-payable-configuration"
 ---
 
@@ -56,6 +58,28 @@ print(response.json())
 ```
 
 </CodeGroup>
+
+### Example response
+
+```json
+{
+  "duplicatedNumbers": "Notify",
+  "duplicatedNCF": "Deny",
+  "isChargeTransparencyEnabled": true,
+  "quantityDecimals": 2,
+  "priceDecimals": 4,
+  "advancePaymentAccount": {
+    "id": 105,
+    "name": "Cuentas por Pagar - Anticipos"
+  },
+  "reimbursementAccount": {
+    "id": 210,
+    "name": "Cuentas por Pagar - Reembolsos"
+  },
+  "updatedBy": "jdoe",
+  "updatedDate": "2026-07-13T11:30:00Z"
+}
+```
 
 ### Response fields
 
@@ -123,26 +147,8 @@ print(response.json())
   Fecha y hora de la última modificación en formato ISO 8601.
 </ResponseField>
 
-<RequestExample>
+### Errores
 
-```json
-{
-  "duplicatedNumbers": "Notify",
-  "duplicatedNCF": "Deny",
-  "isChargeTransparencyEnabled": true,
-  "quantityDecimals": 2,
-  "priceDecimals": 4,
-  "advancePaymentAccount": {
-    "id": 105,
-    "name": "Cuentas por Pagar - Anticipos"
-  },
-  "reimbursementAccount": {
-    "id": 210,
-    "name": "Cuentas por Pagar - Reembolsos"
-  },
-  "updatedBy": "jdoe",
-  "updatedDate": "2026-07-13T11:30:00Z"
-}
-```
-
-</RequestExample>
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `AccountPayableConfiguration.Read` requerido.
+</ResponseField>

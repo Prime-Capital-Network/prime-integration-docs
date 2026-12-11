@@ -1,5 +1,7 @@
 ---
 title: "Listar"
+sidebarTitle: "Listar"
+description: "Obtén una lista paginada de productos de compra en la empresa."
 api: "GET /purchase-products"
 ---
 
@@ -188,4 +190,10 @@ print(response.json())
       Indica si el producto de compra está activo.
     </ResponseField>
   </Expandable>
+</ResponseField>
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PurchaseProducts.Read` requerido.
 </ResponseField>

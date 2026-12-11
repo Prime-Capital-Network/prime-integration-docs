@@ -1,5 +1,7 @@
 ---
 title: "Listar"
+sidebarTitle: "Listar"
+description: "Obtén una lista paginada de facturas de compra en la empresa."
 api: "GET /purchase-invoices"
 ---
 
@@ -472,4 +474,10 @@ print(response.json())
       Fecha y hora de la última actualización de la factura. `null` si no ha sido actualizada.
     </ResponseField>
   </Expandable>
+</ResponseField>
+
+### Errores
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PurchaseInvoices.Read` requerido.
 </ResponseField>

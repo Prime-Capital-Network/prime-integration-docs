@@ -1,5 +1,7 @@
 ---
 title: "Listar Detalles"
+sidebarTitle: "Listar Detalles"
+description: "Obtén la lista de todos los detalles asociados a una factura de compra específica."
 api: "GET /purchase-invoices/{id}/details"
 ---
 
@@ -144,3 +146,13 @@ print(response.json())
 import ListFields from './snippets/list-purchase-invoide-details.mdx'
 
 <ListFields />
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ninguna factura de compra con el `id` especificado en la URL.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PurchaseInvoices.Read` requerido.
+</ResponseField>

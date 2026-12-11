@@ -1444,3 +1444,13 @@ print(response.json())
     </ResponseField>
   </Expandable>
 </ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ningún asociado con el `id` especificado en la URL.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `Associates.Read` requerido.
+</ResponseField>

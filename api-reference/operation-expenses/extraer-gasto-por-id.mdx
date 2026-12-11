@@ -315,3 +315,13 @@ print(response.json())
 <ResponseField name="isActive" type="boolean">
   Indica si el estimado de gasto está activo.
 </ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ningún estimado de gasto con el `id` especificado en la URL.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `OperationExpenses.Read` requerido.
+</ResponseField>

@@ -1,5 +1,7 @@
 ---
 title: "Obtener Detalle por ID"
+sidebarTitle: "Obtener Detalle por ID"
+description: "Obtén un detalle específico asociado a una factura de compra."
 api: "GET /purchase-invoices/{id}/details/{detailId}"
 ---
 
@@ -434,4 +436,14 @@ print(response.json())
 
 <ResponseField name="updatedDate" type="string">
   Fecha de la última actualización en formato ISO 8601.
+</ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ninguna factura de compra con el `id` especificado, o el `detailId` no pertenece a la factura.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PurchaseInvoices.Read` requerido.
 </ResponseField>

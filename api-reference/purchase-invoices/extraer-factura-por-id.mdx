@@ -839,3 +839,13 @@ import ListFields from './snippets/list-purchase-invoide-details.mdx'
 <ResponseField name="accounts" type="array">
   Cuentas contables generadas por la factura.
 </ResponseField>
+
+### Errores
+
+<ResponseField name="404 Not Found">
+  No existe ninguna factura de compra con el `id` especificado en la URL.
+</ResponseField>
+
+<ResponseField name="403 Forbidden">
+  El API Key no tiene el scope `PurchaseInvoices.Read` requerido.
+</ResponseField>
