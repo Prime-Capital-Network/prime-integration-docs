@@ -145,7 +145,22 @@ print(response.json())
     "referenceNumber": "string",
     "shippingInfo": ["string"],
     "carriageValue": 0,
-    "shouldShowLogoOnBL": true
+    "shouldShowLogoOnBL": true,
+    "numberOfOriginals": 3,
+    "freightPayableAt": "Santo Domingo",
+    "shipperAccountNumber": "string",
+    "consigneeAccountNumber": "string",
+    "agentAccountNumber": "string",
+    "specialCustomsInformation": "string",
+    "issuer": {
+      "type": {
+        "id": "Company",
+        "name": "Empresa"
+      },
+      "name": "string",
+      "iataCode": "string"
+    },
+    "accountingInformation": "string"
   },
   "insuranceValue": 0,
   "incoterm": {
@@ -572,6 +587,62 @@ print(response.json())
 
     <ResponseField name="shouldShowLogoOnBL" type="boolean">
       Indica si el logo de la empresa debe mostrarse en el BL.
+    </ResponseField>
+
+    <ResponseField name="numberOfOriginals" type="integer">
+      Cantidad de originales del BL.
+    </ResponseField>
+
+    <ResponseField name="freightPayableAt" type="string">
+      Lugar donde se paga el flete.
+    </ResponseField>
+
+    <ResponseField name="shipperAccountNumber" type="string">
+      Número de cuenta del shipper en el AWB.
+    </ResponseField>
+
+    <ResponseField name="consigneeAccountNumber" type="string">
+      Número de cuenta del consignatario en el AWB.
+    </ResponseField>
+
+    <ResponseField name="agentAccountNumber" type="string">
+      Número de cuenta del agente emisor en el AWB.
+    </ResponseField>
+
+    <ResponseField name="specialCustomsInformation" type="string">
+      Información aduanera especial del AWB.
+    </ResponseField>
+
+    <ResponseField name="issuer" type="object">
+      Emisor del AWB.
+
+      <Expandable title="propiedades">
+        <ResponseField name="type" type="object">
+          Quién emite el AWB.
+
+          <Expandable title="propiedades">
+            <ResponseField name="id" type="string">
+              Identificador del tipo de emisor. Valores posibles: `Agent`, `Company`, `Manual`.
+            </ResponseField>
+
+            <ResponseField name="name" type="string">
+              Nombre traducido del tipo de emisor.
+            </ResponseField>
+          </Expandable>
+        </ResponseField>
+
+        <ResponseField name="name" type="string">
+          Nombre del emisor.
+        </ResponseField>
+
+        <ResponseField name="iataCode" type="string">
+          Código IATA del emisor.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+
+    <ResponseField name="accountingInformation" type="string">
+      Información contable del AWB.
     </ResponseField>
   </Expandable>
 </ResponseField>

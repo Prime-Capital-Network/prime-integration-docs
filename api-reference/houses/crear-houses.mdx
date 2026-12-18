@@ -166,6 +166,46 @@ Crea un nuevo house (embarque) en la empresa.
   Indica si el logo de la empresa debe mostrarse en el BL.
 </ParamField>
 
+<ParamField body="blNumberOfOriginals" type="integer">
+  Cantidad de originales del BL. Entre 1 y 255.
+</ParamField>
+
+<ParamField body="blFreightPayableAt" type="string">
+  Lugar donde se paga el flete. Máximo 50 caracteres.
+</ParamField>
+
+<ParamField body="blShipperAccountNumber" type="string">
+  Número de cuenta del shipper en el AWB. Máximo 35 caracteres.
+</ParamField>
+
+<ParamField body="blConsigneeAccountNumber" type="string">
+  Número de cuenta del consignatario en el AWB. Máximo 35 caracteres.
+</ParamField>
+
+<ParamField body="blAgentAccountNumber" type="string">
+  Número de cuenta del agente emisor en el AWB. Máximo 35 caracteres.
+</ParamField>
+
+<ParamField body="blSpecialCustomsInformation" type="string">
+  Información aduanera especial del AWB. Máximo 20 caracteres.
+</ParamField>
+
+<ParamField body="blIssuerType" type="string">
+  Quién emite el AWB. Valores posibles: `Agent`, `Company`, `Manual`.
+</ParamField>
+
+<ParamField body="blIssuerName" type="string">
+  Nombre del emisor del AWB. Máximo 150 caracteres.
+</ParamField>
+
+<ParamField body="blIssuerIATACode" type="string">
+  Código IATA del emisor del AWB. Máximo 20 caracteres.
+</ParamField>
+
+<ParamField body="blAccountingInformation" type="string">
+  Información contable del AWB. Máximo 250 caracteres.
+</ParamField>
+
 <ParamField body="shipperType" type="string">
   Tipo de contacto del shipper (`Associate` o `CustomerAssociate`). Si no es null, `shipperId` es requerido.
 </ParamField>
@@ -589,6 +629,16 @@ print(response.json())
   "blShippingInfo": ["string"],
   "blCarriageValue": 0,
   "blShouldShowLogoOnBL": true,
+  "blNumberOfOriginals": 3,
+  "blFreightPayableAt": "Santo Domingo",
+  "blShipperAccountNumber": "string",
+  "blConsigneeAccountNumber": "string",
+  "blAgentAccountNumber": "string",
+  "blSpecialCustomsInformation": "string",
+  "blIssuerType": "Company",
+  "blIssuerName": "string",
+  "blIssuerIATACode": "string",
+  "blAccountingInformation": "string",
   "insuranceValue": 0,
   "incotermId": "FOB",
   "paymentType": "Prepaid",
