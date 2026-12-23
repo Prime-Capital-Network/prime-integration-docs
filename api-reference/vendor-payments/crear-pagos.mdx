@@ -38,6 +38,7 @@ Crea un pago a proveedor en estatus `New`. En el mismo request se pueden aplicar
   Identificador del proveedor. Requerido si `beneficiaryType` es `Vendor`; debe ser `null` en los demás casos.
 
   - Debe ser un asociado con el campo `isVendor` como `true` y en estatus activo.
+  - El grupo contable del proveedor debe tener una cuenta para la moneda del pago (la de la cuenta bancaria).
 </ParamField>
 
 <ParamField body="pettyCashId" type="integer">
@@ -78,6 +79,8 @@ Crea un pago a proveedor en estatus `New`. En el mismo request se pueden aplicar
 
 <ParamField body="amount" type="decimal" required>
   Monto del pago, en la moneda de la cuenta bancaria. Debe ser mayor que cero, con hasta 2 decimales.
+
+  - Debe cubrir lo aplicado: `amount` − ajustes de débito + ajustes de crédito − documentos aplicados no puede ser negativo. Las notas de crédito y los pagos a proveedor aplicados (incluidos los de saldo inicial) restan de los documentos aplicados.
 </ParamField>
 
 <ParamField body="exchangeRate" type="decimal">
@@ -236,7 +239,7 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud no cumple alguna de las reglas de los campos. Por ejemplo: la fecha no pertenece a un período fiscal activo, el proveedor no está activo, el tipo de pago no corresponde al tipo de la cuenta bancaria, un documento se aplica más de una vez o lo aplicado excede el total por pagar del documento.
+  La solicitud no cumple alguna de las reglas de los campos. Por ejemplo: la fecha no pertenece a un período fiscal activo, el proveedor no está activo, el tipo de pago no corresponde al tipo de la cuenta bancaria, un documento se aplica más de una vez, lo aplicado excede el total por pagar del documento o el monto pendiente por aplicar del pago queda negativo.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

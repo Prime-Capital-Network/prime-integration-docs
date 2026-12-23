@@ -46,6 +46,7 @@ Los documentos pagados y los ajustes se modifican con sus propios endpoints: [pa
   Identificador del proveedor. Requerido si `beneficiaryType` es `Vendor`; debe ser `null` en los demás casos.
 
   - Si cambia, debe ser un asociado con el campo `isVendor` como `true` y en estatus activo.
+  - El grupo contable del proveedor debe tener una cuenta para la moneda del pago (la de la cuenta bancaria).
 </ParamField>
 
 <ParamField body="pettyCashId" type="integer">
@@ -106,7 +107,7 @@ Los documentos pagados y los ajustes se modifican con sus propios endpoints: [pa
 
   Cambios de estatus permitidos:
 
-  - `New` → `Posted`: postea el pago. Su comprobante debe estar cuadrado (total de débitos igual al de créditos).
+  - `New` → `Posted`: postea el pago. Su comprobante debe estar cuadrado (total de débitos igual al de créditos) y el monto pendiente por aplicar, contando los ajustes, no puede ser negativo.
   - `Posted` → `New`: despostea el pago para poder modificarlo. Un pago posteado no acepta cambios mientras siga en `Posted`.
   - `New` → `Cancelled`: cancela el pago.
 
@@ -201,6 +202,7 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
 
   - El pago está posteado y `status` se envía como `Posted`.
   - El cambio de estatus no está permitido, o el comprobante no está cuadrado al postearlo.
+  - Al postearlo, el monto pendiente por aplicar del pago es negativo.
   - El pago ya fue conciliado o procesado en un vale de caja chica.
   - Algún campo no cumple sus reglas.
 </ResponseField>

@@ -26,7 +26,7 @@
   - Para `CreditNote`, `VendorPayment`, `OpeningCreditNote` y `OpeningVendorPayment` puede ser positivo o negativo, pero no cero.
   - Para el resto de tipos debe ser mayor que cero.
   - No puede exceder el total por pagar del documento.
-  - Al agregarlo a un pago existente, tampoco puede exceder el monto pendiente por aplicar del pago (`pendingAmount`).
+  - Al agregarlo a un pago existente, tampoco puede exceder el monto pendiente por aplicar del pago: `pendingAmount` − ajustes de débito + ajustes de crédito.
 </ParamField>
 
 <ParamField body="exchangeRate" type="decimal">

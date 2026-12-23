@@ -32,7 +32,7 @@ Actualiza el monto y la tasa de cambio de un documento pagado. Para cambiar el d
 <ParamField body="amount" type="decimal" required>
   Monto aplicado al documento, en la moneda del pago. No puede ser cero.
 
-  - El aumento respecto al monto actual no puede exceder lo que queda por pagar del documento ni el monto pendiente por aplicar del pago.
+  - El aumento respecto al monto actual no puede exceder lo que queda por pagar del documento ni el monto pendiente por aplicar del pago, contando los ajustes.
 </ParamField>
 
 <ParamField body="exchangeRate" type="decimal">

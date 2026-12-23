@@ -107,7 +107,7 @@ print(response.json())
 
   - El pago a proveedor está posteado (campo `status` como `Posted`) o conciliado.
   - El documento no existe, no está posteado o ya fue aplicado en este pago.
-  - El monto excede el total por pagar del documento o el monto pendiente por aplicar del pago.
+  - El monto excede el total por pagar del documento o el monto pendiente por aplicar del pago, contando los ajustes.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">
