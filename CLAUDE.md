@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This repo is the Mintlify-powered API documentation site for **PrimeERP** (PrimeNet), a logistics-industry ERP SaaS. All content is written in **Spanish** — match that when adding or editing pages. There is no application code here; every file is either MDX content or Mintlify configuration (`docs.json`).
+This repo is the Mintlify-powered API documentation site for **PrimeERP** (PrimeNet), a logistics-industry ERP SaaS. There is no application code here; every file is either MDX content or Mintlify configuration (`docs.json`).
 
 The API reference pages are hand-written (not generated from an OpenAPI spec), so new endpoints require manually authoring a page that follows the existing conventions below.
 
@@ -30,7 +30,8 @@ There is no test suite, linter, or build step beyond the `mint` CLI commands abo
 
 - `documentation/` — conceptual/guide pages (introduction, auth, API key generation, rate limiting). Small, flat folder.
 - `api-reference/` — one subfolder per resource (`associates`, `vehicles`, `containers`, `purchase-invoices`, etc.), each holding one `.mdx` file per operation.
-- `api-reference/<resource>/snippets/` — reusable MDX fragments (e.g. shared `ResponseField` blocks for a nested "detail" object) imported/reused across sibling pages within that resource. Only `purchase-invoices` and `reimbursement-liabilities` currently have snippets; add one when a resource has near-identical nested response shapes repeated across multiple pages.
+- `api-reference/<resource>/snippets/` — reusable MDX fragments (e.g. shared `ResponseField` blocks for a nested "detail" object) imported/reused across sibling pages within that resource. Add one when a resource has near-identical nested response shapes repeated across multiple pages.
+- `snippets/catalogs/` — catalogs of values shared by several resources (`charge-types`, `calculation-types`…), imported as `/snippets/catalogs/<name>.mdx`.
 
 ### Endpoint page file naming
 
@@ -49,12 +50,12 @@ Some resources also have a nested "detail" sub-resource (e.g. `purchase-invoices
 
 Every operation page follows this shape (see `api-reference/customs/*.mdx` or `api-reference/vehicles/cancelar-vehiculo.mdx` as references):
 
-1. Frontmatter: `title`, `sidebarTitle` (short Spanish word: "Listar", "Crear", "Actualizar", "Cancelar"), `description`, and `api: "METHOD /path"` (see "Interactive API playground" below — this replaces the old manual ` ```http ` route block, which should not be added to new pages).
+1. Frontmatter: `title`, `sidebarTitle` (short Spanish word: "Listar", "Crear", "Actualizar", "Cancelar"), `description`, and `api: "METHOD /path"` (see "Interactive API playground" below). Don't add a manual ` ```http ` route block.
 2. One-line Spanish description of what the endpoint does.
 3. `<Note>` stating the required scope, e.g. `Este endpoint requiere el scope **\`Associates.Write\`**.`
 4. `### Headers` with `<ParamField header="X-Tenant-Id" type="string" required>` (every endpoint needs this — see below).
 5. `### Path parameters` / `### Query parameters` / `### Body parameters` using `<ParamField path|query|body="..." type="..." required>`.
-6. `### Example request` — a `<CodeGroup>` with three languages, always in this order: ` ```bash curl `, ` ```javascript JavaScript `, ` ```python Python `. Use realistic Dominican-business-style example data (real-looking names/addresses), not `foo`/`bar`. **Always include the resource `{id}` in the URL** for single-resource operations (PUT/PATCH/DELETE/GET-by-id) — a recurring bug found across this repo was example URLs missing the id segment entirely.
+6. `### Example request` — a `<CodeGroup>` with three languages, always in this order: ` ```bash curl `, ` ```javascript JavaScript `, ` ```python Python `. Use realistic Dominican-business-style example data (real-looking names/addresses), not `foo`/`bar`. **Always include the resource `{id}` in the URL** for single-resource operations (PUT/PATCH/DELETE/GET-by-id).
 7. `### Example response` — a raw JSON example, or `### Response` prose for `204 No Content` responses.
 8. `### Response fields` using `<ResponseField name="..." type="...">`, nesting objects with `<Expandable title="...">`. Never use `<ParamField>` here — that component is for request parameters only.
 9. `### Errores` — one `<ResponseField name="<status> <Reason>">` per documented error, always including the `403 Forbidden` scope-missing case with the *correct* scope name for this resource (copy-pasting this block between resources is the most common source of wrong-scope-name bugs).
@@ -80,5 +81,5 @@ This repo has the Mintlify docs skill installed (`.claude/skills/mintlify`, `.ag
 
 - All prose, headings, and field descriptions are in **Spanish**; code (variable names, JSON keys) stays in English/camelCase as returned by the actual API.
 - Base URL used throughout examples: `https://api.primenetcloud.com/v1`.
-- Every new endpoint page must be added to the correct group's `pages` array in `docs.json`, matching the existing group naming (Spanish, e.g. "Asociados", "Vehículos").
-- Match an existing sibling page in the same resource folder for structure/tone before writing a new one — consistency across the ~14 resources matters more than any single page's polish.
+- Navigation groups in `docs.json` are named in Spanish (e.g. "Asociados", "Vehículos").
+- Match an existing sibling page in the same resource folder for structure/tone before writing a new one — consistency across resources matters more than any single page's polish.
