@@ -93,7 +93,10 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud será rechazada si el pago a proveedor está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica, o si la cuenta de ajuste no existe o no está habilitada para pagos.
+  La solicitud será rechazada si:
+
+  - El pago a proveedor está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica.
+  - La cuenta de ajuste no existe o no está habilitada para pagos.
 </ResponseField>
 
 <ResponseField name="404 Not Found">

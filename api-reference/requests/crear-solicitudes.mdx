@@ -156,7 +156,16 @@ Las [requisiciones de compra](/api-reference/purchase-requisitions/listar-requis
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  El `templateId` no es válido, alguna operación de origen no existe en el menú de origen de la plantilla, el menú de origen no soporta múltiples orígenes, las cotizaciones de costo enviadas no comparten proveedor o moneda, alguna cotización ya está facturada o ya tiene una solicitud activa asociada, la requisición o las líneas de cotización no cumplen las condiciones para enviarse a aprobación, la plantilla tiene como autorizador al supervisor y la solicitud la envía un API Key (o un usuario sin supervisor), o la combinación de menú de origen/destino de la plantilla no está permitida.
+  La solicitud será rechazada si:
+
+  - El `templateId` no es válido.
+  - Alguna operación de origen no existe en el menú de origen de la plantilla.
+  - El menú de origen no soporta múltiples orígenes.
+  - Las cotizaciones de costo enviadas no comparten proveedor o moneda.
+  - Alguna cotización ya está facturada o ya tiene una solicitud activa asociada.
+  - La requisición o las líneas de cotización no cumplen las condiciones para enviarse a aprobación.
+  - La plantilla tiene como autorizador al supervisor y la solicitud la envía un API Key (o un usuario sin supervisor).
+  - La combinación de menú de origen/destino de la plantilla no está permitida.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

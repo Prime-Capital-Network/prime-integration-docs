@@ -129,7 +129,12 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La requisición no tiene estatus `New` ni `Approved`; se intentó cambiar el solicitante o las dimensiones de una requisición aprobada; algún identificador no es válido o una dimensión no es del tipo esperado; o `requiredDate` se cambió a una fecha pasada.
+  La solicitud será rechazada si:
+
+  - La requisición no tiene estatus `New` ni `Approved`.
+  - Se intentó cambiar el solicitante o las dimensiones de una requisición aprobada.
+  - Algún identificador no es válido o una dimensión no es del tipo esperado.
+  - `requiredDate` se cambió a una fecha pasada.
 </ResponseField>
 
 <ResponseField name="404 Not Found">

@@ -163,7 +163,11 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud no cumple alguna de las reglas de los campos, el reembolso ya está posteado y se envía `status` como `Posted`, o la transición de estatus no está permitida.
+  La solicitud será rechazada si:
+
+  - Algún campo no cumple sus reglas.
+  - El reembolso ya está posteado y se envía `status` como `Posted`.
+  - La transición de estatus no está permitida.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

@@ -188,7 +188,10 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
 
   - El recibo está posteado y `status` se envía como `Posted`.
   - El cambio de estatus no está permitido, o el asiento no está balanceado al postearlo.
-  - El recibo ya fue conciliado o depositado.
+  - Al postearlo, lo cobrado excede el total por cobrar de un documento, por ejemplo porque otro recibo del mismo documento se posteó primero. La respuesta incluye `code` con el valor `DOCUMENT_OVERPAID`, y `metadata` trae los `documentNumbers` y los `journalNumbers` afectados, separados por coma.
+  - Al postearlo o cambiar su cuenta bancaria, una cuenta manual usa la cuenta contable de la cuenta bancaria.
+  - `beneficiaryType` deja de ser `ChartOfAccount` y el recibo tiene cuentas manuales.
+  - El recibo ya fue conciliado (`code` con el valor `INCOME_RECEIPT_RECONCILED`) o depositado.
   - Algún campo no cumple sus reglas.
 </ResponseField>
 

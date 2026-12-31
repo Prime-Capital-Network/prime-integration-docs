@@ -82,6 +82,10 @@ print(response.json())
       "id": 1,
       "name": "Departamento"
     },
+    "class": {
+      "id": 2,
+      "name": "Administrativo"
+    },
     "isActive": true
   },
   {
@@ -90,6 +94,10 @@ print(response.json())
     "type": {
       "id": 2,
       "name": "Centro de Costos"
+    },
+    "class": {
+      "id": null,
+      "name": null
     },
     "isActive": true
   }
@@ -116,6 +124,20 @@ print(response.json())
 
     <ResponseField name="name" type="string">
       Nombre del tipo.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="class" type="object">
+  Clase de la dimensión. Sus campos son `null` si no tiene una.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador de la clase.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la clase.
     </ResponseField>
   </Expandable>
 </ResponseField>

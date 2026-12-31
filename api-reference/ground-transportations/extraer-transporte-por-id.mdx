@@ -203,6 +203,8 @@ print(response.json())
     "id": "AvailableForBilling",
     "name": "string"
   },
+  "portalPublishedAt": null,
+  "portalPublishedBy": null,
   "dispatches": []
 }
 ```
@@ -570,6 +572,14 @@ print(response.json())
 </ResponseField>
 
 <BillingStatusField />
+
+<ResponseField name="portalPublishedAt" type="datetime">
+  Fecha y hora en que se publicó el transporte en el portal de clientes, en formato ISO 8601. `null` si no está publicado.
+</ResponseField>
+
+<ResponseField name="portalPublishedBy" type="string">
+  Usuario que realizó la publicación en el portal de clientes. `null` si no está publicado.
+</ResponseField>
 
 import DispatchFields from './snippets/dispatch-response-fields.mdx'
 

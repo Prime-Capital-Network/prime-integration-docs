@@ -221,7 +221,12 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud no cumple alguna de las reglas de los campos. Por ejemplo: la fecha no pertenece a un período fiscal activo, el cliente no tiene grupo de cuentas de cliente, un documento es de otro cliente o se aplica más de una vez, o lo aplicado excede el total por cobrar del documento o el monto del recibo.
+  La solicitud no cumple alguna de las reglas de los campos. Por ejemplo:
+
+  - La fecha no pertenece a un período fiscal activo.
+  - El cliente no tiene grupo de cuentas de cliente.
+  - Un documento es de otro cliente o se aplica más de una vez.
+  - Lo aplicado excede el total por cobrar del documento o el monto del recibo.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

@@ -37,6 +37,9 @@ Solo se pueden actualizar solicitudes con estatus `InProgress` (En Proceso).
 
 <ParamField body="amount" type="decimal">
   Monto de la solicitud. Debe ser mayor a cero.
+
+  - Si se omite o es `null`, se conserva el monto actual.
+  - No puede cambiarse si la plantilla tiene autorización por rangos (`Range`) o si la solicitud ya fue aprobada.
 </ParamField>
 
 ### Example request
@@ -98,7 +101,7 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud no está en estatus `InProgress`.
+  La solicitud no está en estatus `InProgress`, o se intenta cambiar un `amount` del que depende su aprobación.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

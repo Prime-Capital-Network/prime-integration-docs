@@ -157,6 +157,11 @@ print(response.json())
   "otherPayments": 0,
   "pendingAmount": 0,
   "adjustmentAmount": 0,
+  "request": {
+    "id": null,
+    "number": null,
+    "canRead": null
+  },
   "payments": [
     {
       "id": 5210,
@@ -455,6 +460,24 @@ print(response.json())
 
 <ResponseField name="adjustmentAmount" type="decimal">
   Total de los ajustes del pago.
+</ResponseField>
+
+<ResponseField name="request" type="object">
+  [Solicitud](/api-reference/requests/extraer-solicitud-por-id) que originó el pago. Sus campos son `null` si el pago no viene de una solicitud.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador de la solicitud.
+    </ResponseField>
+
+    <ResponseField name="number" type="integer">
+      Número de la solicitud.
+    </ResponseField>
+
+    <ResponseField name="canRead" type="boolean">
+      Indica si quien consulta el pago puede ver la solicitud. Consultarla requiere además el scope `Requests.Read`.
+    </ResponseField>
+  </Expandable>
 </ResponseField>
 
 import AppliedPayments from './snippets/list-applied-payments.mdx'

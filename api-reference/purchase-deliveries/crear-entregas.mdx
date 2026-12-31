@@ -175,7 +175,11 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  Alguno de los identificadores especificados (`requestId`, `requestedBy`, `receiverId`, `storeroomId`, `productId`, `requestDetailId`, `locationId`) no es válido, la combinación de `handedTo`/`receiverId` es inconsistente, o se especificó un `locationId` en un detalle sin `storeroomId` en la entrega o de un almacén distinto al de la entrega.
+  La solicitud será rechazada si:
+
+  - Alguno de los identificadores especificados (`requestId`, `requestedBy`, `receiverId`, `storeroomId`, `productId`, `requestDetailId`, `locationId`) no es válido.
+  - La combinación de `handedTo`/`receiverId` es inconsistente.
+  - Se especificó un `locationId` en un detalle sin `storeroomId` en la entrega, o de un almacén distinto al de la entrega.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

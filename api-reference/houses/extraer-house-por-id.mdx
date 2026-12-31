@@ -252,6 +252,10 @@ print(response.json())
   },
   "cubicMeters": 0,
   "cubicFeet": 0,
+  "chargeableWeight": null,
+  "chargeableCalculationType": {
+    "id": null
+  },
   "length": 0,
   "width": 0,
   "height": 0,
@@ -329,6 +333,8 @@ print(response.json())
     "id": "AvailableForBilling",
     "name": "string"
   },
+  "portalPublishedAt": null,
+  "portalPublishedBy": null,
   "packings": [],
   "vehicles": [],
   "routes": [],
@@ -985,6 +991,24 @@ print(response.json())
   Volumen del house en pies cúbicos.
 </ResponseField>
 
+<ResponseField name="chargeableWeight" type="decimal">
+  Peso cobrable del house, calculado por PrimeERP a partir de su peso y su volumen:
+
+  - Aéreo (`transportType` `Air`): el mayor entre los kilogramos y los metros cúbicos ÷ 0.006, redondeado hacia arriba al siguiente medio kilogramo.
+  - Marítimo LCL (`transportType` `Sea` y `containerType` `LCL`): el mayor entre las toneladas (kilogramos ÷ 1,000) y los metros cúbicos, redondeado a 2 decimales.
+  - En los demás casos es `null`.
+</ResponseField>
+
+<ResponseField name="chargeableCalculationType" type="object">
+  Tipo de cálculo en el que se expresa el peso cobrable.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="string">
+      Identificador del tipo de cálculo. Valores posibles: `KVO` (kilogramos volumen, en aéreo) y `WOM` (peso o medida, en marítimo LCL). `null` si el house no tiene peso cobrable.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
 <ResponseField name="length" type="number">
   Largo de la carga.
 </ResponseField>
@@ -1252,6 +1276,14 @@ print(response.json())
 </ResponseField>
 
 <BillingStatusField />
+
+<ResponseField name="portalPublishedAt" type="datetime">
+  Fecha y hora en que se publicó el house en el portal de clientes, en formato ISO 8601. `null` si no está publicado.
+</ResponseField>
+
+<ResponseField name="portalPublishedBy" type="string">
+  Usuario que realizó la publicación en el portal de clientes. `null` si no está publicado.
+</ResponseField>
 
 <ResponseField name="packings" type="object[]">
   Empaques del house. Solo se incluye si se envía `include=Packings`; de lo contrario retorna un array vacío.

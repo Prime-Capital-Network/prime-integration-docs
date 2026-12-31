@@ -109,7 +109,12 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  El despacho pertenece a un transporte ya cancelado, se enviaron `chassisId` junto con `chassisType`/`vendorId`/`plate`, falta `chassisType` o `vendorId` cuando `chassisId` no fue enviado, o el `vendorId` no corresponde a un asociado vendor activo.
+  La solicitud será rechazada si:
+
+  - El despacho pertenece a un transporte ya cancelado.
+  - Se enviaron `chassisId` junto con `chassisType`/`vendorId`/`plate`.
+  - Falta `chassisType` o `vendorId` cuando `chassisId` no fue enviado.
+  - El `vendorId` no corresponde a un asociado vendor activo.
 </ResponseField>
 
 <ResponseField name="404 Not Found">

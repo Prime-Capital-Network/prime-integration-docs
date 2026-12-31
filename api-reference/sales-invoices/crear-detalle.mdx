@@ -124,7 +124,11 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La factura ya está posteada (campo `status` como `Posted`), es un e-CF ya enviado a la DGII (código `ISSUED_ECF`), o la solicitud no cumple alguna de las reglas de los campos.
+  La solicitud será rechazada si:
+
+  - La factura ya está posteada (campo `status` como `Posted`).
+  - La factura es un e-CF ya enviado a la DGII (código `ISSUED_ECF`).
+  - Algún campo no cumple sus reglas.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

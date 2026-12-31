@@ -156,7 +156,7 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud no cumple alguna de las reglas de los campos (por ejemplo, el cargo no aplica para reembolsos o la operación no existe).
+  La solicitud no cumple alguna de las reglas de los campos (por ejemplo, el cargo no aplica para reembolsos o la operación no existe), o el reembolso está posteado (campo `status` como `Posted`).
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

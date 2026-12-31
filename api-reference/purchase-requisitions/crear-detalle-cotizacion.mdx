@@ -112,7 +112,12 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La requisición no está aprobada o la cotización está cancelada; el descuento es mayor que el precio; o se especificó un empaque no válido o para una línea que no es un producto. También si la línea de la requisición no pertenece a la requisición de la cotización o ya está en la cotización.
+  La solicitud será rechazada si:
+
+  - La requisición no está aprobada o la cotización está cancelada.
+  - El descuento es mayor que el precio.
+  - Se especificó un empaque no válido o para una línea que no es un producto.
+  - La línea de la requisición no pertenece a la requisición de la cotización o ya está en la cotización.
 </ResponseField>
 
 <ResponseField name="404 Not Found">

@@ -123,7 +123,12 @@ print(response.json())
       "id": "string"
     },
     "amount": 0,
-    "retention": 0
+    "retention": 0,
+    "recordMenu": {
+      "id": "PurchaseInvoices",
+      "name": null
+    },
+    "recordId": 8410
   },
   "destinationMenu": {
     "id": "PCashVouchers",
@@ -146,6 +151,10 @@ print(response.json())
     "name": "string"
   },
   "amount": 0,
+  "originAmount": 0,
+  "originCurrency": {
+    "id": "string"
+  },
   "status": {
     "id": "InProgress",
     "name": "En Progreso"
@@ -343,6 +352,10 @@ print(response.json())
       Datos del documento de origen.
 
       <Expandable title="propiedades">
+        <ResponseField name="number" type="integer">
+          Número del registro al que pertenece el origen (`recordId`).
+        </ResponseField>
+
         <ResponseField name="date" type="string">
           Fecha del documento de origen.
         </ResponseField>
@@ -373,6 +386,14 @@ print(response.json())
 
         <ResponseField name="amount" type="number">
           Monto del documento de origen.
+        </ResponseField>
+
+        <ResponseField name="recordMenu" type="object">
+          Menú del registro al que pertenece el origen: la operación o el embarque del estimado de costo, o la requisición de la línea de cotización. Solo `id` trae valor, y debe compararse sin distinguir mayúsculas de minúsculas (ej. `houses`); `name` es `null`.
+        </ResponseField>
+
+        <ResponseField name="recordId" type="integer">
+          Identificador del registro al que pertenece el origen, dentro de `recordMenu`.
         </ResponseField>
       </Expandable>
     </ResponseField>
@@ -458,6 +479,14 @@ print(response.json())
     <ResponseField name="retention" type="number">
       Retención del documento de origen.
     </ResponseField>
+
+    <ResponseField name="recordMenu" type="object">
+      Menú del registro desde el que se abre el documento de origen. Es el mismo de `originMenu`, excepto en los estimados de costos (el de su operación o embarque) y las líneas de cotización (el de su requisición). Su `id` es `null` si los orígenes de `details` pertenecen a registros distintos. Solo `id` trae valor, y debe compararse sin distinguir mayúsculas de minúsculas (ej. `houses`); `name` es `null`.
+    </ResponseField>
+
+    <ResponseField name="recordId" type="integer">
+      Identificador del registro desde el que se abre el documento de origen, dentro de `recordMenu`. `null` en el mismo caso que `recordMenu.id`.
+    </ResponseField>
   </Expandable>
 </ResponseField>
 
@@ -533,6 +562,20 @@ print(response.json())
 
 <ResponseField name="amount" type="number">
   Monto de la solicitud.
+</ResponseField>
+
+<ResponseField name="originAmount" type="number">
+  Monto que tenía el documento de origen al enviarse la solicitud, en `originCurrency`. Una vez aprobada la solicitud, es el máximo por el que puede hacerse su pago. Solo se registra cuando la plantilla requiere autorización y el destino es un pago a proveedor o un vale de caja chica; en los demás casos es `null`.
+</ResponseField>
+
+<ResponseField name="originCurrency" type="object">
+  Moneda de `originAmount`, que puede ser distinta a la de la solicitud (`currency`).
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="string">
+      Identificador de la moneda.
+    </ResponseField>
+  </Expandable>
 </ResponseField>
 
 <ResponseField name="status" type="object">

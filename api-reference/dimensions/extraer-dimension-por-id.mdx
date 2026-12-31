@@ -76,6 +76,10 @@ print(response.json())
     "id": 1,
     "name": "Departamento"
   },
+  "class": {
+    "id": 2,
+    "name": "Administrativo"
+  },
   "insertedBy": "string",
   "insertedDate": "2026-07-01T08:00:00.000Z",
   "updatedBy": "string",
@@ -104,6 +108,20 @@ print(response.json())
 
     <ResponseField name="name" type="string">
       Nombre del tipo.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="class" type="object">
+  Clase de la dimensión. Sus campos son `null` si no tiene una.
+
+  <Expandable title="propiedades">
+    <ResponseField name="id" type="integer">
+      Identificador de la clase.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Nombre de la clase.
     </ResponseField>
   </Expandable>
 </ResponseField>

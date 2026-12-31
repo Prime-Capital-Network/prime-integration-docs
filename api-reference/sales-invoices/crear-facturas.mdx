@@ -220,7 +220,11 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud no cumple alguna de las reglas de los campos (por ejemplo, el cliente no es válido, la fecha no pertenece a un período fiscal activo o no quedan comprobantes fiscales disponibles).
+  La solicitud no cumple alguna de las reglas de los campos. Por ejemplo:
+
+  - El cliente no es válido.
+  - La fecha no pertenece a un período fiscal activo.
+  - No quedan comprobantes fiscales disponibles.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

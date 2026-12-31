@@ -139,7 +139,9 @@ print(response.json())
   "billingStatus": {
     "id": "AvailableForBilling",
     "name": "string"
-  }
+  },
+  "portalPublishedAt": null,
+  "portalPublishedBy": null
 }
 ```
 
@@ -384,6 +386,14 @@ print(response.json())
 </ResponseField>
 
 <BillingStatusField />
+
+<ResponseField name="portalPublishedAt" type="datetime">
+  Fecha y hora en que se publicó la aduana en el portal de clientes, en formato ISO 8601. `null` si no está publicada.
+</ResponseField>
+
+<ResponseField name="portalPublishedBy" type="string">
+  Usuario que realizó la publicación en el portal de clientes. `null` si no está publicada.
+</ResponseField>
 
 ### Errores
 

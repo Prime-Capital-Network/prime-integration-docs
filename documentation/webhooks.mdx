@@ -183,6 +183,8 @@ PrimeERP **desactiva la suscripción** en estos casos:
 - Tu endpoint responde **`410 Gone`**: se interpreta que ya no quieres recibir notificaciones.
 - La suscripción pasa **5 días sin ninguna entrega exitosa**, contados desde el primer intento fallido. Una sola entrega exitosa reinicia la cuenta. Los intentos que no se hicieron porque las entregas estaban pausadas (ver arriba) no cuentan como fallos.
 
+Antes de desactivarla por fallos, cuando lleva **24 horas** sin ninguna entrega exitosa, los usuarios de la compañía que administran los webhooks reciben una alerta en PrimeNet y un correo de advertencia.
+
 Al desactivarse, la entrega en curso queda como **Fallido** y los usuarios de la compañía que administran los webhooks reciben una alerta en PrimeNet y un correo con el nombre de la suscripción, su URL y el motivo.
 
 Para reactivarla, ábrela y marca **Activo** (sujeto al [límite de suscripciones activas](#límite-de-suscripciones-activas)). Reactivarla o cambiar su URL reinicia la cuenta de días sin entregas.

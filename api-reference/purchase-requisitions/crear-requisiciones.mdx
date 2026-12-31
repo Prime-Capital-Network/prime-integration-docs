@@ -206,7 +206,13 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  El `requesterId` no se especificó (al crear mediante API Key) o no es válido; el `assignedToId`, alguna dimensión, el `storeroomId`, algún ítem o empaque no es válido; una dimensión no es del tipo esperado; `requiredDate` es una fecha pasada; o alguna línea no cumple las reglas de `itemId`/`description`/`unit` o tiene empaque sin ser un producto.
+  La solicitud será rechazada si:
+
+  - El `requesterId` no se especificó (al crear mediante API Key) o no es válido.
+  - El `assignedToId`, alguna dimensión, el `storeroomId`, algún ítem o empaque no es válido.
+  - Una dimensión no es del tipo esperado.
+  - `requiredDate` es una fecha pasada.
+  - Alguna línea no cumple las reglas de `itemId`/`description`/`unit` o tiene empaque sin ser un producto.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

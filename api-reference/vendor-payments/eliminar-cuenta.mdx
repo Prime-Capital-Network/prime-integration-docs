@@ -77,7 +77,11 @@ Retorna `204 No Content` si la cuenta se eliminó correctamente.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud será rechazada si el pago no tiene `beneficiaryType` `ChartOfAccount`, si está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica, o si la cuenta fue generada automáticamente.
+  La solicitud será rechazada si:
+
+  - El pago no tiene `beneficiaryType` `ChartOfAccount`.
+  - El pago está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica.
+  - La cuenta fue generada automáticamente.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

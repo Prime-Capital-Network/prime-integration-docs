@@ -73,7 +73,10 @@ Si la eliminación es exitosa, el endpoint retorna `204 No Content` sin body.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud será rechazada si el recibo está posteado (campo `status` como `Posted`), conciliado o depositado, o si al quitar una nota de crédito lo aplicado excedería el monto del recibo.
+  La solicitud será rechazada si:
+
+  - El recibo está posteado (campo `status` como `Posted`), conciliado o depositado.
+  - Al quitar una nota de crédito, lo aplicado excedería el monto del recibo.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

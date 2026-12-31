@@ -164,5 +164,9 @@ print(response.json())
 </ResponseField>
 
 <ResponseField name="400 Bad Request">
-  No se envió `menu_id`, no se envió ni `operation_id` ni `origin_operation_ids`, se enviaron ambos, o algún valor de `origin_operation_ids` no es un entero.
+  La solicitud será rechazada si:
+
+  - No se envió `menu_id`.
+  - No se envió ni `operation_id` ni `origin_operation_ids`, o se enviaron ambos.
+  - Algún valor de `origin_operation_ids` no es un entero.
 </ResponseField>

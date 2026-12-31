@@ -84,6 +84,8 @@ print(response.json())
 
 Si la cancelación es exitosa, el endpoint retorna `204 No Content` sin body.
 
+Si el transporte pertenece a un house y era el último activo, el `includesInland` del house pasa a `false`.
+
 ### Errores
 
 <ResponseField name="400 Bad Request">

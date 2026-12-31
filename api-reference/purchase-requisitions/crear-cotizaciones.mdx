@@ -214,7 +214,13 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La requisición no está aprobada o la cotización está cancelada; el proveedor no es válido, no es un vendor o ya tiene otra cotización activa en la requisición; la moneda o el término de pago no es válido; o `validUntil` es anterior a `date`. También si alguna línea no pertenece a la requisición, se repite, tiene un descuento mayor que el precio, o tiene empaque sin ser un producto.
+  La solicitud será rechazada si:
+
+  - La requisición no está aprobada o la cotización está cancelada.
+  - El proveedor no es válido, no es un vendor o ya tiene otra cotización activa en la requisición.
+  - La moneda o el término de pago no es válido.
+  - `validUntil` es anterior a `date`.
+  - Alguna línea no pertenece a la requisición, se repite, tiene un descuento mayor que el precio o tiene empaque sin ser un producto.
 </ResponseField>
 
 <ResponseField name="404 Not Found">

@@ -112,7 +112,11 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La recepción de compra ya ha sido cancelada y no admite nuevos detalles, o alguno de los identificadores especificados no es válido, o el `locationId` se especificó sin que la recepción tenga almacén o no pertenece al almacén de la recepción.
+  La solicitud será rechazada si:
+
+  - La recepción de compra ya ha sido cancelada.
+  - Alguno de los identificadores especificados no es válido.
+  - El `locationId` se especificó sin que la recepción tenga almacén, o no pertenece al almacén de la recepción.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

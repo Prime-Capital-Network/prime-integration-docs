@@ -106,7 +106,8 @@ print(response.json())
   La solicitud será rechazada si:
 
   - El pago a proveedor está posteado (campo `status` como `Posted`) o conciliado.
-  - El documento no existe, no está posteado o ya fue aplicado en este pago.
+  - El documento no existe o ya fue aplicado en este pago.
+  - El documento no está posteado. La respuesta incluye `code` con el valor `APPLIED_DOCUMENT_NOT_POSTED`, y `metadata` trae el `documentType` y el `documentId` del documento.
   - El monto excede el total por pagar del documento o el monto pendiente por aplicar del pago, contando los ajustes.
 </ResponseField>
 

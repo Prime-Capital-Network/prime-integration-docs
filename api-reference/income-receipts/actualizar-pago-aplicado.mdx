@@ -99,7 +99,10 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud será rechazada si el recibo está posteado (campo `status` como `Posted`), conciliado o depositado, o si el aumento del monto excede el total por cobrar del documento o el saldo pendiente por aplicar del recibo.
+  La solicitud será rechazada si:
+
+  - El recibo está posteado (campo `status` como `Posted`), conciliado o depositado.
+  - El aumento del monto excede el total por cobrar del documento o el saldo pendiente por aplicar del recibo.
 </ResponseField>
 
 <ResponseField name="404 Not Found">

@@ -72,6 +72,10 @@ Si la eliminación es exitosa, el endpoint retorna `204 No Content` sin body.
 
 ### Errores
 
+<ResponseField name="400 Bad Request">
+  El reembolso está posteado (campo `status` como `Posted`).
+</ResponseField>
+
 <ResponseField name="403 Forbidden">
   El API Key no tiene el scope `ReimbursementReceivables.Write` requerido.
 </ResponseField>

@@ -85,6 +85,8 @@ Los documentos pagados y los ajustes se modifican con sus propios endpoints: [pa
 
 <ParamField body="amount" type="decimal" required>
   Monto del pago, en la moneda de la cuenta bancaria. Debe ser mayor que cero, con hasta 2 decimales.
+
+  - Si el pago viene de una solicitud aprobada, no puede aumentarse por encima del monto aprobado (`originAmount` de la [solicitud](/api-reference/requests/extraer-solicitud-por-id)), convertido a la moneda del pago.
 </ParamField>
 
 <ParamField body="exchangeRate" type="decimal">
@@ -203,6 +205,10 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
   - El pago está posteado y `status` se envía como `Posted`.
   - El cambio de estatus no está permitido, o el comprobante no está cuadrado al postearlo.
   - Al postearlo, el monto pendiente por aplicar del pago es negativo.
+  - Al postearlo, lo pagado excede el total por pagar de un documento, por ejemplo porque otro pago al mismo documento se posteó primero. La respuesta incluye `code` con el valor `DOCUMENT_OVERPAID`, y `metadata` trae los `documentNumbers` y los `journalNumbers` afectados, separados por coma.
+  - El monto excede el aprobado en la solicitud que originó el pago. La respuesta incluye `code` con el valor `APPROVED_AMOUNT_EXCEEDED`, y `metadata` trae `amount`, `approvedAmount` y `currencyId`.
+  - Al postearlo o cambiar su cuenta bancaria, una cuenta manual usa la cuenta contable de la cuenta bancaria.
+  - `beneficiaryType` deja de ser `ChartOfAccount` y el pago tiene cuentas manuales.
   - El pago ya fue conciliado o procesado en un vale de caja chica.
   - Algún campo no cumple sus reglas.
 </ResponseField>

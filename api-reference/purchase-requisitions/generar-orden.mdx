@@ -149,7 +149,11 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La requisición no está aprobada; no se envió ninguna línea o alguna se repite; alguna línea no es una línea de cotización aprobada de la requisición, está fuera de catálogo, o su cantidad supera lo pendiente por ordenar.
+  La solicitud será rechazada si:
+
+  - La requisición no está aprobada.
+  - No se envió ninguna línea o alguna se repite.
+  - Alguna línea no es una línea de cotización aprobada de la requisición, está fuera de catálogo, o su cantidad supera lo pendiente por ordenar.
 </ResponseField>
 
 <ResponseField name="404 Not Found">

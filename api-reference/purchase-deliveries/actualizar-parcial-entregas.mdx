@@ -136,7 +136,12 @@ Si la actualización es exitosa, el endpoint retorna `204 No Content` sin body.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La entrega de compra ya ha sido cancelada y no puede actualizarse, alguno de los identificadores especificados (incluido `storeroomId`) no es válido, la combinación de `handedTo`/`receiverId` es inconsistente, o se intentó cambiar `requestId` teniendo detalles vinculados a una solicitud de compra.
+  La solicitud será rechazada si:
+
+  - La entrega de compra ya ha sido cancelada.
+  - Alguno de los identificadores especificados (incluido `storeroomId`) no es válido.
+  - La combinación de `handedTo`/`receiverId` es inconsistente.
+  - Se intentó cambiar `requestId` teniendo detalles vinculados a una solicitud de compra.
 </ResponseField>
 
 <ResponseField name="404 Not Found">

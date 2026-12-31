@@ -77,7 +77,11 @@ Si la eliminación es exitosa, el endpoint retorna `204 No Content` sin body.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud será rechazada si el recibo no tiene `beneficiaryType` `ChartOfAccount`, si está posteado (campo `status` como `Posted`), conciliado o depositado, o si la cuenta no es manual.
+  La solicitud será rechazada si:
+
+  - El recibo no tiene `beneficiaryType` `ChartOfAccount`.
+  - El recibo está posteado (campo `status` como `Posted`), conciliado o depositado.
+  - La cuenta no es manual.
 </ResponseField>
 
 <ResponseField name="403 Forbidden">

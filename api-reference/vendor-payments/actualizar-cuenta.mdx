@@ -106,7 +106,13 @@ Retorna `204 No Content` si la cuenta se actualizó correctamente.
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La solicitud será rechazada si el pago no tiene `beneficiaryType` `ChartOfAccount`, si está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica, si la cuenta contable no existe o no permite entradas, si una dimensión no existe o no es del tipo indicado, o si se envían débito y crédito a la vez.
+  La solicitud será rechazada si:
+
+  - El pago no tiene `beneficiaryType` `ChartOfAccount`.
+  - El pago está posteado (campo `status` como `Posted`), conciliado o procesado en un vale de caja chica.
+  - La cuenta contable no existe, no permite entradas o es la de la cuenta bancaria del pago.
+  - Una dimensión no existe o no es del tipo indicado.
+  - Se envían débito y crédito a la vez.
 </ResponseField>
 
 <ResponseField name="404 Not Found">

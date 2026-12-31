@@ -108,7 +108,12 @@ print(response.json())
 ### Errores
 
 <ResponseField name="400 Bad Request">
-  La requisición no tiene estatus `New`; el ítem o el empaque no es válido; se especificó `description`/`unit` junto con `itemId`, o se omitieron sin `itemId`; o se especificó un empaque para un ítem que no es producto.
+  La solicitud será rechazada si:
+
+  - La requisición no tiene estatus `New`.
+  - El ítem o el empaque no es válido.
+  - Se especificó `description`/`unit` junto con `itemId`, o se omitieron sin `itemId`.
+  - Se especificó un empaque para un ítem que no es producto.
 </ResponseField>
 
 <ResponseField name="404 Not Found">
